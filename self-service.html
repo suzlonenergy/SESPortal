@@ -93,6 +93,23 @@
       padding: 18px 18px 18px 0;
     }
 
+    .brand-logo {
+      display: block;
+      height: 50px;    /* Scales proportionally; adjust between 22px and 28px */
+      width: auto;     /* Prevents stretching or distortion */
+      min-width: 72px; /* Digital minimum width */
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      font-family: var(--font-primary);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ever-teal);
+      line-height: 1;
+    }
+
     .top-nav {
       display: flex;
       align-items: center;
@@ -904,9 +921,13 @@
   <header class="site-header">
     <div class="wrap-full header-inner">
       <a class="brand-link" href="index.html" aria-label="Suzlon SES Portal Home">
-        <svg width="118" height="22" viewBox="0 0 118 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="18" font-family="Monda, Tahoma, sans-serif" font-size="22" font-weight="700" letter-spacing="0.14em" fill="#007078">SUZLON</text>
-        </svg>
+        <img
+          src="images/suzlon.png"
+          alt="Suzlon"
+          class="brand-logo"
+          onload="this.nextElementSibling.hidden = true;"
+          onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+        />
       </a>
 
       <nav class="top-nav" aria-label="Portal Navigation">
@@ -1110,6 +1131,7 @@
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
               </svg>
+
             </div>
             <div class="tile-copy" style="padding-right:0;">
               <span class="tile-tag">HR &amp; Culture</span>
