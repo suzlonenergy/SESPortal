@@ -60,14 +60,12 @@
     }
 
     /* ---------- Standalone Logo (Top-Left of Homepage) ---------- */
-    .home-logo {
-      position: absolute;
-      top: clamp(24px, 3.5vw, 40px);
-      left: clamp(24px, 3.5vw, 48px);
-      z-index: 10;
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 0;
+    .brand-logo {
+      display: block;
+      height: 50px;    /* Scales proportionally; adjust between 22px and 28px */
+      width: auto;     /* Prevents stretching or distortion */
+      min-width: 72px; /* Digital minimum width */
+      object-fit: contain;
     }
 
     /* ---------- 1. Split Hero Section (Full Viewport Height) ---------- */
@@ -371,7 +369,45 @@
       .strip-4 {
         display: none;
       }
-    }
+    }<br>
+.hero-left {
+  position: relative;
+}
+
+.hero-brand {
+  position: absolute;
+  top: clamp(20px, 3vw, 36px);
+  left: clamp(20px, 3vw, 0px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  padding: 18px; /* Clear space on all sides */
+  text-decoration: none;
+}
+
+.hero-logo {
+  display: block;
+  height: 50px;
+  width: auto;
+  min-width: 72px;
+  object-fit: contain;
+}
+
+.hero-logo-fallback {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #007078;
+  line-height: 1;
+}
+
+/* Prevent the logo from colliding with .hero-copy on short screens */
+@media (max-height: 700px) {
+  .hero-brand {
+    position: static;
+    padding: 16px 16px 0 0;
+  }
+}
   </style>
 </head>
 <body>
@@ -379,13 +415,19 @@
   <!-- 1. Split Hero Section (Logo only, no header bar) -->
   <section class="home-hero" id="home">
     <div class="hero-left">
-      <a class="home-logo" href="#home" aria-label="Suzlon Home">
-        <svg width="118" height="22" viewBox="0 0 118 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="18" font-family="Monda, Tahoma, sans-serif" font-size="22" font-weight="700" letter-spacing="0.14em" fill="#007078">SUZLON</text>
-        </svg>
+
+      <a href="#home" class="hero-brand" aria-label="Suzlon Home">
+        <img
+          src="images/suzlon.png"
+          alt="Suzlon"
+          class="hero-logo"
+          onload="this.nextElementSibling.hidden = true;"
+          onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+        />
+        <span class="hero-logo-fallback" hidden>SUZLON</span>
       </a>
 
-      <span class="hero-dot-top" aria-hidden="true"></span>
+<!--      <span class="hero-dot-top" aria-hidden="true"></span>-->
       <span class="hero-dot-mid" aria-hidden="true"></span>
 
       <svg class="hero-arches" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
