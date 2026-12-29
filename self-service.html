@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suzlon SES Portal — Self Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Monda:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-beige: #F8F4E1;          /* Humble Beige */
+      --ever-teal: #007078;         /* Pantone 322C 100% */
+      --ever-teal-dark: #004E54;    /* High-contrast headline teal */
+      --teal-tint-20: #C7E2E1;      /* Pantone 322C 20% */
+      --teal-wash-soft: #E2F0F1;    /* Airy teal card wash */
+      --mint-wash: #E2F2E8;         /* Soft sage-mint wash */
+      --mist-blue: #E9F0F8;         /* Soft cool slate-blue wash */
+      --sand-wash: #FBEFE6;         /* Soft warm sand wash */
+      --prime-yellow: #FFC600;      /* Pantone 7548C 100% */
+      --yellow-tint-20: #FFF2CD;    /* Pantone 7548C 20% */
+      --yellow-text: #B88600;       /* Accessible gold text on light bg */
+      --text-primary: #1F3234;
+      --text-muted: #4A5A5C;
+      --border-subtle: rgba(0, 112, 120, 0.14);
+      --border-hover: rgba(0, 112, 120, 0.36);
+      --shadow-hover: 0 14px 30px rgba(0, 78, 84, 0.11);
+      --font-primary: 'Monda', 'Tahoma', sans-serif;
+      --page-pad: clamp(16px, 2vw, 28px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-primary);
+      background-color: var(--bg-white);
+      color: var(--text-primary);
+      line-height: 1.46;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .wrap-full {
+      width: 100%;
+      padding-inline: var(--page-pad);
+    }
+
+    /* ---------- Top Header Bar (capital-'S' clear space around SUZLON wordmark) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      /* Clear space >= capital 'S' height (~18px) on all four sides */
+      padding: 18px 18px 18px 0;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      position: relative;
+      transition: color 180ms ease, background-color 180ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ever-teal-dark);
+      background: rgba(0, 112, 120, 0.07);
+    }
+
+    .nav-link.active {
+      color: var(--ever-teal-dark);
+      font-weight: 700;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 2px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--prime-yellow);
+    }
+
+    .nav-logout {
+      color: var(--ever-teal);
+    }
+
+    .user-chip {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ever-teal-dark);
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-beige);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* ---------- Compact Intro Strip with Sum Design Device ---------- */
+    .page-intro {
+      position: relative;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-block: clamp(18px, 2.4vw, 28px);
+      overflow: hidden;
+    }
+
+    .sum-accent {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sum-accent::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: clamp(36px, 5vw, 90px);
+      width: 1px;
+      background: rgba(255, 198, 0, 0.55);
+    }
+
+    .sum-accent::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 32px;
+      height: 1px;
+      background: rgba(0, 112, 120, 0.16);
+    }
+
+    .sum-bars {
+      position: absolute;
+      top: 32px;
+      right: clamp(36px, 5vw, 90px);
+      width: 0;
+      height: 0;
+    }
+
+    .sum-bars span {
+      position: absolute;
+      border-radius: 999px;
+    }
+
+    .sb-t { width: 4px; height: 20px; left: -1.5px; bottom: 5px; background: var(--ever-teal); }
+    .sb-b { width: 4px; height: 20px; left: -1.5px; top: 5px; background: var(--prime-yellow); }
+    .sb-l { width: 20px; height: 4px; right: 5px; top: -1.5px; background: var(--prime-yellow); }
+    .sb-r { width: 20px; height: 4px; left: 5px; top: -1.5px; background: var(--ever-teal); }
+
+    .intro-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ever-teal);
+      margin-bottom: 4px;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(26px, 2.7vw, 38px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ever-teal-dark);
+    }
+
+    .page-title .accent {
+      color: var(--yellow-text);
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ---------- Search & Filter Toolbar ---------- */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-block: 16px 18px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 390px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ever-teal);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 40px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-white);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--ever-teal);
+      box-shadow: 0 0 0 3px rgba(0, 112, 120, 0.12);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-white);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ever-teal);
+      color: var(--ever-teal-dark);
+    }
+
+    .filter-pill.active {
+      background: var(--ever-teal-dark);
+      border-color: var(--ever-teal-dark);
+      color: var(--bg-white);
+    }
+
+    /* ---------- Full-Width Workspace: 3-Col Collage + Leadership/Quick Links Sidebar ---------- */
+    .main-content {
+      flex: 1;
+      padding-bottom: clamp(28px, 3vw, 44px);
+    }
+
+    .portal-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 292px;
+      gap: 18px;
+      align-items: start;
+      width: 100%;
+    }
+
+    /* ---------- 18-Tile Interlocking Editorial Collage Grid (3 cols × 9 rows = 27 cells, zero gaps) ---------- */
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: minmax(208px, auto);
+      gap: 14px;
+      width: 100%;
+    }
+
+    /* Row 1–3 (exact reference collage silhouette) */
+    .t-people     { grid-column: 1 / span 2; grid-row: 1;          background: var(--mist-blue); }
+    .t-travel     { grid-column: 3;          grid-row: 1 / span 2; background: var(--yellow-tint-20); }
+    .t-suraksha   { grid-column: 1;          grid-row: 2 / span 2; background: var(--teal-tint-20); }
+    .t-helpdesk   { grid-column: 2;          grid-row: 2;          background: var(--sand-wash); }
+    .t-it         { grid-column: 2 / span 2; grid-row: 3;          background: var(--mint-wash); }
+
+    /* Row 4–5 */
+    .t-esg        { grid-column: 1 / span 2; grid-row: 4;          background: var(--mint-wash); }
+    .t-sehat      { grid-column: 3;          grid-row: 4 / span 2; background: var(--yellow-tint-20); }
+    .t-spectrum   { grid-column: 1;          grid-row: 5;          background: var(--mist-blue); }
+    .t-donation   { grid-column: 2;          grid-row: 5;          background: var(--sand-wash); }
+
+    /* Row 6–7 */
+    .t-facts      { grid-column: 1;          grid-row: 6 / span 2; background: var(--teal-tint-20); }
+    .t-expenses   { grid-column: 2 / span 2; grid-row: 6;          background: var(--bg-beige); }
+    .t-car        { grid-column: 2;          grid-row: 7;          background: var(--teal-wash-soft); }
+    .t-foreign    { grid-column: 3;          grid-row: 7;          background: var(--mist-blue); }
+
+    /* Row 8–9 */
+    .t-cqm        { grid-column: 1 / span 2; grid-row: 8;          background: var(--bg-beige); }
+    .t-ncr        { grid-column: 3;          grid-row: 8;          background: var(--sand-wash); }
+    .t-stationery { grid-column: 1;          grid-row: 9;          background: var(--yellow-tint-20); }
+    .t-ship       { grid-column: 2;          grid-row: 9;          background: var(--teal-wash-soft); }
+    .t-gta        { grid-column: 3;          grid-row: 9;          background: var(--mint-wash); }
+
+    /* Flattened uniform grid when searching or filtering */
+    .collage-grid.is-filtered {
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-auto-rows: minmax(210px, auto);
+    }
+
+    .collage-grid.is-filtered .tile {
+      grid-column: auto !important;
+      grid-row: auto !important;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .collage-grid.is-filtered .tile-wide .tile-art,
+    .collage-grid.is-filtered .tile-tall .tile-art {
+      display: none;
+    }
+
+    /* ---------- Tile Styles ---------- */
+    .tile {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      padding: clamp(20px, 2vw, 28px);
+      border-radius: 10px;
+      border: 1px solid rgba(0, 78, 84, 0.09);
+      overflow: hidden;
+      scroll-margin-top: 96px;
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .tile:hover,
+    .tile:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-hover);
+      outline: none;
+    }
+
+    .tile:focus-visible {
+      box-shadow: 0 0 0 3px rgba(255, 198, 0, 0.85), var(--shadow-hover);
+    }
+
+    .tile.is-highlighted {
+      box-shadow: 0 0 0 3px var(--prime-yellow), var(--shadow-hover);
+      border-color: var(--ever-teal);
+    }
+
+    .tile-wide {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(16px, 2vw, 32px);
+    }
+
+    .tile-tall,
+    .tile-compact {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    .tile-corner {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--ever-teal-dark);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(0, 78, 84, 0.14);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background-color 200ms ease, transform 200ms ease;
+    }
+
+    .tile:hover .tile-corner,
+    .tile:focus-visible .tile-corner {
+      background: var(--prime-yellow);
+      border-color: var(--prime-yellow);
+      transform: translate(2px, -2px);
+    }
+
+    .tile-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding-right: 32px;
+    }
+
+    .tile-wide .tile-copy {
+      flex: 1 1 56%;
+      padding-right: 0;
+    }
+
+    .tile-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      margin-bottom: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 78, 84, 0.1);
+      color: var(--ever-teal-dark);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tile-headline {
+      margin: 0 0 6px;
+      font-size: clamp(17.5px, 1.45vw, 22.5px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--ever-teal-dark);
+    }
+
+    .tile-wide .tile-headline,
+    .tile-tall .tile-headline {
+      font-size: clamp(20px, 1.65vw, 25px);
+    }
+
+    .tile-meta {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    .tile-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ever-teal-dark);
+    }
+
+    .tile-wide .tile-cta {
+      margin-top: 12px;
+      padding-top: 0;
+    }
+
+    .tile:hover .tile-cta {
+      color: var(--ever-teal);
+    }
+
+    /* Compact tile mini icon badge */
+    .tile-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: inline-grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 78, 84, 0.12);
+      color: var(--ever-teal-dark);
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .tile-badge svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Feature artwork + striped editorial accent disc */
+    .tile-art {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .tile-wide .tile-art {
+      flex: 0 0 clamp(140px, 16vw, 215px);
+      height: 150px;
+      margin-right: 12px;
+    }
+
+    .tile-tall .tile-art {
+      margin-top: auto;
+      height: clamp(165px, 15vw, 215px);
+      width: 100%;
+      align-items: flex-end;
+      margin-bottom: -16px;
+    }
+
+    .deco-disc {
+      position: absolute;
+      border-radius: 50%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFC600 0px,
+        #FFC600 4px,
+        #E0AD00 4px,
+        #E0AD00 6px
+      );
+      opacity: 0.88;
+      z-index: 0;
+    }
+
+    .deco-disc-teal {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 112, 120, 0.24) 0px,
+        rgba(0, 112, 120, 0.24) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+
+    .tile-svg {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      transition: transform 280ms ease;
+    }
+
+    .tile:hover .tile-svg {
+      transform: scale(1.04) translateY(-2px);
+    }
+
+    /* Drop-in real app logo/photo class inside .tile-art */
+    .tile-photo {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 48px 24px;
+      text-align: center;
+      border-radius: 10px;
+      background: var(--bg-beige);
+      border: 1px dashed var(--border-hover);
+      color: var(--text-muted);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* ---------- Right Sidebar (CEO Connect, CHRO Connect, Quick Links) ---------- */
+    .portal-sidebar {
+      position: sticky;
+      top: 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 20px 18px;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .side-leader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: var(--bg-beige);
+      border-top: 3px solid var(--ever-teal);
+    }
+
+    .side-leader:hover {
+      border-color: var(--border-hover);
+      border-top-color: var(--prime-yellow);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--teal-tint-20);
+      border: 3px solid var(--bg-white);
+      box-shadow: 0 4px 12px rgba(0, 78, 84, 0.12);
+      margin-bottom: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ever-teal-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .avatar-ring img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .leader-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ever-teal-dark);
+    }
+
+    .leader-action {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ever-teal);
+    }
+
+    .quick-links-card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ever-teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quick-links-card h2::after {
+      content: "";
+      width: 24px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--prime-yellow);
+    }
+
+    .quick-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .quick-list li + li {
+      border-top: 1px solid rgba(0, 112, 120, 0.1);
+    }
+
+    .quick-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color 160ms ease, padding-left 160ms ease;
+    }
+
+    .quick-list a:hover {
+      color: var(--ever-teal);
+      padding-left: 8px;
+    }
+
+    .quick-list a span:last-child {
+      color: var(--ever-teal);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ---------- Return Banner & Footer ---------- */
+    .return-bar {
+      margin-top: 20px;
+      padding: 16px 22px;
+      border-radius: 10px;
+      background: var(--bg-beige);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--prime-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .return-copy strong {
+      display: block;
+      color: var(--ever-teal-dark);
+      font-size: 14.5px;
+    }
+
+    .return-copy span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 6px;
+      background: var(--ever-teal-dark);
+      color: var(--bg-white);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 180ms ease;
+    }
+
+    .btn-back:hover {
+      background: var(--ever-teal);
+    }
+
+    .site-footer {
+      background: var(--ever-teal);
+      color: #FFFFFF;
+      padding-block: 18px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .footer-promise {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- Responsive Breakpoints ---------- */
+    @media (max-width: 1240px) {
+      .portal-shell {
+        grid-template-columns: 1fr;
+      }
+      .portal-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .collage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(200px, auto);
+      }
+      .collage-grid .tile {
+        grid-column: span 1 !important;
+        grid-row: auto !important;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tile-wide .tile-art,
+      .tile-tall .tile-art {
+        flex: none;
+        height: 140px;
+        margin: 8px 0 0;
+      }
+      .portal-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quick-links-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sum-accent {
+        display: none;
+      }
+      .brand-link {
+        padding: 12px 12px 12px 0;
+      }
+      .collage-grid {
+        grid-template-columns: 1fr;
+      }
+      .portal-sidebar {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        max-width: none;
+        width: 100%;
+      }
+      .user-chip {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap-full header-inner">
+      <a class="brand-link" href="index.html" aria-label="Suzlon SES Portal Home">
+        <svg width="118" height="22" viewBox="0 0 118 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="18" font-family="Monda, Tahoma, sans-serif" font-size="22" font-weight="700" letter-spacing="0.14em" fill="#007078">SUZLON</text>
+        </svg>
+      </a>
+
+      <nav class="top-nav" aria-label="Portal Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="self-service.html" class="nav-link active" aria-current="page">Self Service</a>
+        <a href="index.html#business-applications" class="nav-link">Business Application</a>
+        <a href="index.html#explore-portal" class="nav-link">Explore Portal</a>
+        <a href="#navigation-guideline" class="nav-link">Navigation Guideline</a>
+        <a href="#logout" class="nav-link nav-logout">Logout</a>
+      </nav>
+
+      <span class="user-chip">Aditya Nana Karande</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-content">
+    <div class="wrap-full">
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="appSearch"
+            class="search-input"
+            placeholder="Search all 18 self-service apps..."
+            aria-label="Search self-service apps"
+          />
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter applications by category">
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All (18)</button>
+          <button type="button" class="filter-pill" data-filter="hr" aria-pressed="false">HR &amp; Culture (4)</button>
+          <button type="button" class="filter-pill" data-filter="finance" aria-pressed="false">Finance &amp; Travel (5)</button>
+          <button type="button" class="filter-pill" data-filter="it" aria-pressed="false">IT &amp; Helpdesk (2)</button>
+          <button type="button" class="filter-pill" data-filter="ops" aria-pressed="false">Ops, ESG &amp; Safety (7)</button>
+        </div>
+      </div>
+
+      <!-- Full-Width Shell: Collage Grid + Leadership & Quick Links Sidebar -->
+      <div class="portal-shell">
+
+        <!-- Left: 3-Col × 9-Row Interlocking Collage Grid (replace href="#" with real SSO URLs) -->
+        <div class="collage-grid" id="appsGrid">
+
+          <!-- 1. People One (Cols 1-2, Row 1) -->
+          <a href="#" id="tile-people-one" class="tile tile-wide t-people" data-category="hr">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">HR &amp; Culture</span>
+              <h2 class="tile-headline">People One</h2>
+              <p class="tile-meta">People One HRMS Solution for Hiring to Retirement.</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <span class="deco-disc" style="width:108px;height:108px;right:12px;top:16px;"></span>
+              <svg class="tile-svg" style="max-width:170px;" viewBox="0 0 170 130" fill="none">
+                <rect x="18" y="20" width="128" height="90" rx="12" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
+                <circle cx="62" cy="54" r="14" fill="#007078"/>
+                <path d="M40 94c0-13 10-22 22-22s22 9 22 22" fill="#007078"/>
+                <circle cx="106" cy="50" r="11" fill="#6DB7B7"/>
+                <path d="M88 86c0-10 8-17 18-17s18 7 18 17" fill="#6DB7B7"/>
+                <circle cx="128" cy="30" r="9" fill="#FFC600"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 2. Travel Management System (Col 3, Rows 1-2) -->
+          <a href="#" id="tile-travel" class="tile tile-tall t-travel" data-category="finance">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">Finance &amp; Travel</span>
+              <h2 class="tile-headline">Travel Management System</h2>
+              <p class="tile-meta">Travel tickets and expenses are managed using travel management.</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <span class="deco-disc deco-disc-teal" style="width:118px;height:118px;left:18px;bottom:34px;"></span>
+              <svg class="tile-svg" style="max-width:210px;" viewBox="0 0 210 185" fill="none">
+                <line x1="16" y1="162" x2="194" y2="162" stroke="#004E54" stroke-width="2" stroke-linecap="round"/>
+                <rect x="66" y="76" width="84" height="86" rx="8" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
+                <path d="M90 76V60c0-5 4-9 9-9h18c5 0 9 4 9 9v16" stroke="#004E54" stroke-width="2.5"/>
+                <rect x="86" y="76" width="8" height="86" fill="#007078"/>
+                <rect x="122" y="76" width="8" height="86" fill="#007078"/>
+                <path d="M138 30l44-14-14 44-10-18-20-12z" fill="#004E54"/>
+                <rect x="24" y="106" width="58" height="38" rx="5" fill="#007078" transform="rotate(-10 24 106)"/>
+                <line x1="34" y1="120" x2="68" y2="114" stroke="#FFC600" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 3. Suraksha (Col 1, Rows 2-3) -->
+          <a href="#" id="tile-suraksha" class="tile tile-tall t-suraksha" data-category="ops">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">Ops, ESG &amp; Safety</span>
+              <h2 class="tile-headline">Suraksha</h2>
+              <p class="tile-meta">Your Safety Matters — workplace safety reporting and EHS readiness.</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <span class="deco-disc" style="width:122px;height:122px;left:18px;bottom:34px;"></span>
+              <svg class="tile-svg" style="max-width:190px;" viewBox="0 0 190 190" fill="none">
+                <path d="M95 16L158 42v52c0 40-26 67-63 80-37-13-63-40-63-80V42L95 16z" fill="#007078" stroke="#004E54" stroke-width="2.5"/>
+                <path d="M95 34L142 54v40c0 30-19 52-47 63-28-11-47-33-47-63V54L95 34z" fill="#FFFFFF"/>
+                <path d="M74 96l14 14 29-31" stroke="#007078" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 4. User Helpdesk (Col 2, Row 2) -->
+          <a href="#" id="tile-helpdesk" class="tile tile-compact t-helpdesk" data-category="it">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">IT &amp; Helpdesk</span>
+              <h2 class="tile-headline">User Helpdesk</h2>
+              <p class="tile-meta">User Helpdesk support portal for tickets and resolution tracking.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <!-- 5. IT Indent (Cols 2-3, Row 3) -->
+          <a href="#" id="tile-it-indent" class="tile tile-wide t-it" data-category="it">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">IT &amp; Helpdesk</span>
+              <h2 class="tile-headline">IT Indent</h2>
+              <p class="tile-meta">System for raising indent for IT assets requirement.</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <svg class="tile-svg" style="max-width:190px;" viewBox="0 0 190 132" fill="none">
+                <rect x="20" y="16" width="144" height="88" rx="8" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
+                <rect x="32" y="28" width="120" height="64" rx="4" fill="#007078"/>
+                <rect x="44" y="42" width="46" height="6" rx="3" fill="#FFC600"/>
+                <rect x="44" y="56" width="72" height="5" rx="2.5" fill="#C7E2E1"/>
+                <circle cx="130" cy="64" r="14" fill="#FFC600"/>
+                <path d="M124 64l4 4 8-9" stroke="#004E54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 106h176l-10 12H14L4 106z" fill="#004E54"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 6. ESG Portal (Cols 1-2, Row 4) -->
+          <a href="#" id="tile-esg" class="tile tile-wide t-esg" data-category="ops">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">Ops, ESG &amp; Safety</span>
+              <h2 class="tile-headline">ESG Portal</h2>
+              <p class="tile-meta">ESG portal helps manage and report sustainability and governance efforts effectively.</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <span class="deco-disc deco-disc-teal" style="width:110px;height:110px;right:16px;top:14px;"></span>
+              <svg class="tile-svg" style="max-width:170px;" viewBox="0 0 170 130" fill="none">
+                <circle cx="85" cy="66" r="46" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
+                <path d="M56 78c6-24 30-38 56-34-4 28-24 46-48 44" fill="#007078"/>
+                <path d="M58 84c14-14 32-24 46-32" stroke="#FFC600" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="122" cy="30" r="10" fill="#FFC600"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 7. Suz Sehat (Col 3, Rows 4-5) -->
+          <a href="#" id="tile-sehat" class="tile tile-tall t-sehat" data-category="hr">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">HR &amp; Culture</span>
+              <h2 class="tile-headline">Suz Sehat</h2>
+              <p class="tile-meta">Powering a Greener Tomorrow with Health and Happiness.</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <span class="deco-disc deco-disc-teal" style="width:118px;height:118px;right:20px;bottom:34px;"></span>
+              <svg class="tile-svg" style="max-width:190px;" viewBox="0 0 190 170" fill="none">
+                <circle cx="95" cy="84" r="56" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
+                <path d="M95 114S60 92 60 69c0-11 9-20 19-20 7 0 13 4 16 10 3-6 9-10 16-10 10 0 19 9 19 20 0 23-35 45-35 45z" fill="#007078"/>
+                <path d="M70 80h12l6-12 8 24 6-12h16" stroke="#FFC600" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 8. Spectrum (Col 1, Row 5) -->
+          <a href="#" id="tile-spectrum" class="tile tile-compact t-spectrum" data-category="hr">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">HR &amp; Culture</span>
+              <h2 class="tile-headline">Spectrum</h2>
+              <p class="tile-meta">Diversity, Equity, Inclusion &amp; Belonging at Workplace.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <!-- 9. Donation Drive (Col 2, Row 5) -->
+          <a href="#" id="tile-donation" class="tile tile-compact t-donation" data-category="hr">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">HR &amp; Culture</span>
+              <h2 class="tile-headline">Donation Drive</h2>
+              <p class="tile-meta">Employee donation facility.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <!-- 10. Suzlon Fact & Statistics (Col 1, Rows 6-7) -->
+          <a href="#" id="tile-facts" class="tile tile-tall t-facts" data-category="ops">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">Ops, ESG &amp; Safety</span>
+              <h2 class="tile-headline">Suzlon Fact &amp; Statistics</h2>
+              <p class="tile-meta">Organizational information updates.</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <span class="deco-disc" style="width:116px;height:116px;right:18px;bottom:34px;"></span>
+              <svg class="tile-svg" style="max-width:190px;" viewBox="0 0 190 180" fill="none">
+                <rect x="26" y="122" width="24" height="44" rx="4" fill="#FFFFFF" stroke="#004E54" stroke-width="2"/>
+                <rect x="60" y="92" width="24" height="74" rx="4" fill="#6DB7B7" stroke="#004E54" stroke-width="2"/>
+                <rect x="94" y="64" width="24" height="102" rx="4" fill="#007078" stroke="#004E54" stroke-width="2"/>
+                <rect x="128" y="34" width="24" height="132" rx="4" fill="#FFC600" stroke="#004E54" stroke-width="2"/>
+                <line x1="16" y1="166" x2="174" y2="166" stroke="#004E54" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 11. Expenses Reimbursement (Cols 2-3, Row 6) -->
+          <a href="#" id="tile-expenses" class="tile tile-wide t-expenses" data-category="finance">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">Finance &amp; Travel</span>
+              <h2 class="tile-headline">Expenses Reimbursement</h2>
+              <p class="tile-meta">Employee can reimburse expenses (Mobile or Conveyance and/or Other).</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <span class="deco-disc" style="width:98px;height:98px;right:10px;top:24px;"></span>
+              <svg class="tile-svg" style="max-width:180px;" viewBox="0 0 180 130" fill="none">
+                <rect x="26" y="18" width="106" height="96" rx="8" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
+                <rect x="44" y="38" width="52" height="7" rx="3.5" fill="#007078"/>
+                <rect x="44" y="56" width="70" height="5" rx="2.5" fill="#C7E2E1"/>
+                <rect x="44" y="70" width="58" height="5" rx="2.5" fill="#C7E2E1"/>
+                <circle cx="128" cy="84" r="24" fill="#004E54"/>
+                <text x="128" y="92" text-anchor="middle" font-family="Monda, sans-serif" font-size="24" font-weight="700" fill="#FFC600">₹</text>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 12. Car Booking (Col 2, Row 7) -->
+          <a href="#" id="tile-car" class="tile tile-compact t-car" data-category="finance">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+                <circle cx="6.5" cy="16.5" r="2.5"></circle>
+                <circle cx="16.5" cy="16.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">Finance &amp; Travel</span>
+              <h2 class="tile-headline">Car Booking</h2>
+              <p class="tile-meta">Car booking for traveler.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <!-- 13. Foreign Payment (Col 3, Row 7) -->
+          <a href="#" id="tile-foreign" class="tile tile-compact t-foreign" data-category="finance">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">Finance &amp; Travel</span>
+              <h2 class="tile-headline">Foreign Payment</h2>
+              <p class="tile-meta">To manage foreign payment.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <!-- 14. CQM-DMS (Cols 1-2, Row 8) -->
+          <a href="#" id="tile-cqm" class="tile tile-wide t-cqm" data-category="ops">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-copy">
+              <span class="tile-tag">Ops, ESG &amp; Safety</span>
+              <h2 class="tile-headline">CQM-DMS</h2>
+              <p class="tile-meta">DMS for QMS Management Systems documents across Suzlon.</p>
+              <span class="tile-cta">Open App <span>→</span></span>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <svg class="tile-svg" style="max-width:170px;" viewBox="0 0 170 130" fill="none">
+                <rect x="44" y="16" width="90" height="96" rx="8" fill="#C7E2E1" stroke="#004E54" stroke-width="2" transform="rotate(-6 44 16)"/>
+                <rect x="38" y="28" width="96" height="88" rx="8" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
+                <rect x="54" y="46" width="44" height="7" rx="3.5" fill="#007078"/>
+                <rect x="54" y="64" width="64" height="5" rx="2.5" fill="#C7E2E1"/>
+                <rect x="54" y="78" width="52" height="5" rx="2.5" fill="#C7E2E1"/>
+                <rect x="54" y="92" width="38" height="10" rx="3" fill="#FFC600"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 15. NCR Portal (Col 3, Row 8) -->
+          <a href="#" id="tile-ncr" class="tile tile-compact t-ncr" data-category="ops">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">Ops, ESG &amp; Safety</span>
+              <h2 class="tile-headline">NCR Portal</h2>
+              <p class="tile-meta">Used for reporting defect-related information to the top level management.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <!-- 16. Stationery (Col 1, Row 9) -->
+          <a href="#" id="tile-stationery" class="tile tile-compact t-stationery" data-category="finance">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">Finance &amp; Travel</span>
+              <h2 class="tile-headline">Stationery</h2>
+              <p class="tile-meta">Facility to request for pens, books, etc.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <!-- 17. Ship It (Col 2, Row 9) -->
+          <a href="#" id="tile-ship" class="tile tile-compact t-ship" data-category="ops">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+                <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path>
+                <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path>
+                <path d="M12 10v4"></path>
+                <path d="M12 2v3"></path>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">Ops, ESG &amp; Safety</span>
+              <h2 class="tile-headline">Ship It</h2>
+              <p class="tile-meta">Tracking the ship transportation related records of importing materials.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <!-- 18. EY-GTA (Col 3, Row 9) -->
+          <a href="#" id="tile-gta" class="tile tile-compact t-gta" data-category="ops">
+            <span class="tile-corner" aria-hidden="true">↗</span>
+            <div class="tile-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <div class="tile-copy" style="padding-right:0;">
+              <span class="tile-tag">Ops, ESG &amp; Safety</span>
+              <h2 class="tile-headline">EY-GTA</h2>
+              <p class="tile-meta">EY Global Trade Automation (GTA) enables to plan, track, integrate and comply.</p>
+            </div>
+            <span class="tile-cta">Open App <span>→</span></span>
+          </a>
+
+          <div class="empty-state" id="emptyState">
+            No applications matched your search. Try another term or click <strong>All (18)</strong>.
+          </div>
+
+        </div>
+
+        <!-- Right Sidebar: CEO Connect, CHRO Connect & Quick Links -->
+        <aside class="portal-sidebar" aria-label="Leadership Connect and Quick Links">
+
+          <a href="index.html#ceo-connect" class="side-card side-leader">
+            <div class="avatar-ring">
+              <span class="avatar-fallback" aria-hidden="true">CEO</span>
+              <img src="images/Ajay-Kapur.png" alt="CEO Connect" onerror="this.style.display='none'" />
+            </div>
+            <h2 class="leader-title">CEO Connect</h2>
+            <span class="leader-action">Connect with CEO →</span>
+          </a>
+
+          <a href="#chro-connect" class="side-card side-leader">
+            <div class="avatar-ring">
+              <span class="avatar-fallback" aria-hidden="true">CHRO</span>
+              <img src="images/CHRO.png" alt="CHRO Connect" onerror="this.style.display='none'" />
+            </div>
+            <h2 class="leader-title">CHRO Connect</h2>
+            <span class="leader-action">Connect with CHRO →</span>
+          </a>
+
+          <div class="side-card quick-links-card">
+            <h2>Quick Links</h2>
+            <ul class="quick-list">
+              <li><a href="#"><span>POA/AL</span><span>↗</span></a></li>
+              <li><a href="#tile-spectrum" data-highlight="tile-spectrum"><span>Spectrum</span><span>→</span></a></li>
+              <li><a href="#tile-donation" data-highlight="tile-donation"><span>Donation Drive</span><span>→</span></a></li>
+              <li><a href="#tile-sehat" data-highlight="tile-sehat"><span>Suz Sehat</span><span>→</span></a></li>
+              <li><a href="#tile-helpdesk" data-highlight="tile-helpdesk"><span>User Helpdesk</span><span>→</span></a></li>
+              <li><a href="#tile-travel" data-highlight="tile-travel"><span>Travel Management System</span><span>→</span></a></li>
+              <li><a href="#"><span>Digital Signature</span><span>↗</span></a></li>
+              <li><a href="#tile-it-indent" data-highlight="tile-it-indent"><span>IT Indent</span><span>→</span></a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- Return Banner -->
+      <div class="return-bar">
+        <div class="return-copy">
+          <strong>Need another section of the portal?</strong>
+          <span>Go back to the homepage to explore Business Applications or Explore Portal.</span>
+        </div>
+        <a href="index.html" class="btn-back">← Back to Portal Home</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap-full footer-inner">
+      <span class="footer-promise">GOOD ENERGIES THAT WORK</span>
+      <span>© 2026 Suzlon Energy Ltd. All Rights Reserved</span>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('appSearch');
+    const filterButtons = document.querySelectorAll('.filter-pill');
+    const grid = document.getElementById('appsGrid');
+    const tiles = Array.from(document.querySelectorAll('.tile'));
+    const emptyState = document.getElementById('emptyState');
+
+    let activeFilter = 'all';
+
+    function updateTiles() {
+      const query = searchInput.value.trim().toLowerCase();
+      const isFiltered = activeFilter !== 'all' || query.length > 0;
+      let visibleCount = 0;
+
+      grid.classList.toggle('is-filtered', isFiltered);
+
+      tiles.forEach((tile) => {
+        const category = tile.dataset.category;
+        const text = tile.textContent.toLowerCase();
+        const matchesFilter = activeFilter === 'all' || category === activeFilter;
+        const matchesQuery = !query || text.includes(query);
+        const show = matchesFilter && matchesQuery;
+
+        tile.style.display = show ? 'flex' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      emptyState.classList.toggle('visible', visibleCount === 0);
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.classList.toggle('active', isCurrent);
+          b.setAttribute('aria-pressed', String(isCurrent));
+        });
+        updateTiles();
+      });
+    });
+
+    searchInput.addEventListener('input', updateTiles);
+
+    /* Quick Links: jump cleanly to matching tile and briefly highlight it */
+    document.querySelectorAll('[data-highlight]').forEach((link) => {
+      link.addEventListener('click', () => {
+        activeFilter = 'all';
+        searchInput.value = '';
+        filterButtons.forEach((b) => {
+          const isAll = b.dataset.filter === 'all';
+          b.classList.toggle('active', isAll);
+          b.setAttribute('aria-pressed', String(isAll));
+        });
+        updateTiles();
+
+        const target = document.getElementById(link.dataset.highlight);
+        if (!target) return;
+        tiles.forEach((t) => t.classList.remove('is-highlighted'));
+        target.classList.add('is-highlighted');
+        setTimeout(() => target.classList.remove('is-highlighted'), 2200);
+      });
+    });
+  </script>
+
+</body>
+</html>

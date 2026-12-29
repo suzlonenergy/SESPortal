@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suzlon SES Portal — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Monda:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F8F4E1;          /* Humble Beige */
+      --bg-white: #FFFFFF;
+      --ever-teal: #007078;        /* Ever Teal */
+      --ever-teal-dark: #004E54;   /* High-contrast headline teal */
+      --prime-yellow: #FFC600;     /* Prime Yellow (accents only) */
+      --yellow-text: #D69E00;      /* Accessible gold for text on light bg */
+      --text-primary: #24383A;
+      --text-muted: #4A5A5C;
+      --border-subtle: rgba(0, 112, 120, 0.12);
+      --border-hover: rgba(0, 112, 120, 0.28);
+      --shadow-soft: 0 4px 18px rgba(0, 78, 84, 0.06);
+      --shadow-hover: 0 12px 28px rgba(0, 78, 84, 0.11);
+      --font-primary: 'Monda', 'Tahoma', sans-serif;
+      --max-w: 1360px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-primary);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-inline: clamp(20px, 4vw, 52px);
+    }
+
+    /* ---------- Standalone Logo (Top-Left of Homepage) ---------- */
+    .home-logo {
+      position: absolute;
+      top: clamp(24px, 3.5vw, 40px);
+      left: clamp(24px, 3.5vw, 48px);
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    /* ---------- 1. Split Hero Section (Full Viewport Height) ---------- */
+    .home-hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.42fr) minmax(0, 1.16fr);
+      background: var(--bg-white);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-left {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(92px, 8vw, 120px) clamp(24px, 3.5vw, 48px) clamp(32px, 4vw, 60px);
+      background: var(--bg-white);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .hero-dot-top {
+      position: absolute;
+      top: 13%;
+      left: 8%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 198, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .hero-dot-mid {
+      position: absolute;
+      bottom: 24%;
+      right: 12%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--prime-yellow);
+      pointer-events: none;
+    }
+
+    .hero-arches {
+      position: absolute;
+      left: -30px;
+      bottom: -20px;
+      width: clamp(220px, 28vw, 360px);
+      height: auto;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 490px;
+      transform: translateY(-16px);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(30px, 3.4vw, 46px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ever-teal-dark);
+    }
+
+    .hero-title .accent {
+      display: block;
+      color: var(--yellow-text);
+    }
+
+    .hero-subtitle {
+      margin: 14px 0 26px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 6px;
+      background: var(--ever-teal-dark);
+      color: var(--bg-white);
+      font-size: 14px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--ever-teal);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ever-teal);
+      color: var(--ever-teal);
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 112, 120, 0.06);
+    }
+
+    /* Right 4-Strip Photo Collage */
+    .hero-right {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      background: var(--bg-white);
+      height: 100dvh;
+      min-height: 520px;
+      align-items: stretch;
+    }
+
+    .strip {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      overflow: hidden;
+      background: #E8F0F0 var(--strip-bg, none) center / cover no-repeat;
+    }
+
+    .strip:focus-visible {
+      outline: 2px solid var(--prime-yellow);
+      outline-offset: -4px;
+    }
+
+    .strip::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(0, 56, 61, 0.92) 0%,
+        rgba(0, 56, 61, 0.48) 34%,
+        rgba(0, 56, 61, 0.08) 70%
+      );
+      transition: opacity 220ms ease;
+    }
+
+    .strip-bg-img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 420ms ease;
+    }
+
+    .strip:hover .strip-bg-img,
+    .strip:focus-visible .strip-bg-img {
+      transform: scale(1.04);
+    }
+
+    .strip-1 {
+      border-left: 4px solid var(--prime-yellow);
+    }
+
+    .strip-2 {
+      border-top: none;
+    }
+
+    .strip-3 .strip-bg-img {
+      object-position: top center;
+    }
+
+    .strip-label {
+      position: absolute;
+      left: clamp(8px, 0.9vw, 12px);
+      right: clamp(8px, 0.9vw, 12px);
+      bottom: 14px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: clamp(9px, 0.8vw, 11px) clamp(10px, 1vw, 14px);
+      border-radius: 8px;
+      background: rgba(0, 46, 52, 0.82);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: clamp(10.5px, 0.85vw, 12px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+
+    .strip-label-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .strip-arrow {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: clamp(22px, 1.9vw, 26px);
+      height: clamp(22px, 1.9vw, 26px);
+      border-radius: 6px;
+      background: var(--prime-yellow);
+      color: var(--ever-teal-dark);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 200ms ease;
+    }
+
+    .strip:hover .strip-label,
+    .strip:focus-visible .strip-label {
+      background: rgba(0, 78, 84, 0.96);
+      border-color: rgba(255, 198, 0, 0.7);
+      transform: translateY(-2px);
+    }
+
+    .strip:hover .strip-arrow,
+    .strip:focus-visible .strip-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      background: var(--ever-teal);
+      color: #FFFFFF;
+      padding-block: 22px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .footer-promise {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .home-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .hero-left {
+        padding-block: 96px 44px;
+      }
+      .hero-copy {
+        transform: none;
+      }
+      .hero-right {
+        height: 400px;
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-right {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: 300px;
+      }
+      .strip-3,
+      .strip-4 {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Split Hero Section (Logo only, no header bar) -->
+  <section class="home-hero" id="home">
+    <div class="hero-left">
+      <a class="home-logo" href="#home" aria-label="Suzlon Home">
+        <svg width="118" height="22" viewBox="0 0 118 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="18" font-family="Monda, Tahoma, sans-serif" font-size="22" font-weight="700" letter-spacing="0.14em" fill="#007078">SUZLON</text>
+        </svg>
+      </a>
+
+      <span class="hero-dot-top" aria-hidden="true"></span>
+      <span class="hero-dot-mid" aria-hidden="true"></span>
+
+      <svg class="hero-arches" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M20 280V130C20 69.2487 69.2487 20 130 20H200C260.751 20 310 69.2487 310 130V280" stroke="#7E9193" stroke-width="1.5"/>
+        <path d="M68 280V145C68 102.474 102.474 68 145 68H185C227.526 68 262 102.474 262 145V280" stroke="#7E9193" stroke-width="1.5"/>
+        <path d="M116 280V165C116 137.938 137.938 116 165 116C192.062 116 214 137.938 214 165V280" stroke="#7E9193" stroke-width="1.5"/>
+      </svg>
+
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          Empowering People
+          <span class="accent">Good Energies That Work</span>
+        </h1>
+        <p class="hero-subtitle">
+          Access your Suzlon Self Service apps, Business Applications, portal guides, and CEO Connect updates in one unified workspace.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#explore-portal" class="btn-primary">Explore Portal</a>
+          <a href="self-service.html" class="btn-secondary">Self Service</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right" aria-label="Portal highlights">
+      <!-- 1. Self Service -->
+      <a
+        href="self-service.html"
+        class="strip strip-1"
+        style="--strip-bg: url('images/shutterstock.jpg');"
+      >
+        <img src="images/shutterstock.jpg" alt="" aria-hidden="true" class="strip-bg-img" />
+        <span class="strip-label">
+          <span class="strip-label-text">Self Service</span>
+          <span class="strip-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+
+      <!-- 2. Business Apps -->
+      <a
+        href="#business-applications"
+        class="strip strip-2"
+        style="--strip-bg: url('images/Banner%201.png');"
+      >
+        <img src="images/Banner%201.png" alt="" aria-hidden="true" class="strip-bg-img" />
+        <span class="strip-label">
+          <span class="strip-label-text">Business Apps</span>
+          <span class="strip-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+
+      <!-- 3. CEO Connect -->
+      <a
+        href="#ceo-connect"
+        class="strip strip-3"
+        style="--strip-bg: url('images/Ajay-Kapur.png');"
+      >
+        <img src="images/Ajay-Kapur.png" alt="" aria-hidden="true" class="strip-bg-img" />
+        <span class="strip-label">
+          <span class="strip-label-text">CEO Connect</span>
+          <span class="strip-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+
+      <!-- 4. Self Service -->
+      <a
+        href="self-service.html"
+        class="strip strip-1 strip-4"
+        style="--strip-bg: url('images/S144-new.jpg');"
+      >
+        <img src="images/S144-new.jpg" alt="" aria-hidden="true" class="strip-bg-img" />
+        <span class="strip-label">
+          <span class="strip-label-text">Self Service</span>
+          <span class="strip-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-promise">GOOD ENERGIES THAT WORK</span>
+      <span>© 2026 Suzlon Energy Ltd. All Rights Reserved</span>
+    </div>
+  </footer>
+
+</body>
+</html>
