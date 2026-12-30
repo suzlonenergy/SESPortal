@@ -9,20 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Monda:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #F8F4E1;          /* Humble Beige */
       --bg-white: #FFFFFF;
-      --ever-teal: #007078;        /* Ever Teal */
-      --ever-teal-dark: #004E54;   /* High-contrast headline teal */
-      --prime-yellow: #FFC600;     /* Prime Yellow (accents only) */
-      --yellow-text: #D69E00;      /* Accessible gold for text on light bg */
-      --text-primary: #24383A;
+      --bg-beige: #F8F4E1;          /* Humble Beige */
+      --ever-teal: #007078;         /* Pantone 322C 100% */
+      --ever-teal-dark: #004E54;    /* High-contrast headline teal */
+      --teal-tint-20: #C7E2E1;      /* Pantone 322C 20% */
+      --prime-yellow: #FFC600;      /* Pantone 7548C 100% */
+      --yellow-text: #B88600;       /* Accessible gold text on light bg */
+      --text-primary: #1F3234;
       --text-muted: #4A5A5C;
-      --border-subtle: rgba(0, 112, 120, 0.12);
-      --border-hover: rgba(0, 112, 120, 0.28);
-      --shadow-soft: 0 4px 18px rgba(0, 78, 84, 0.06);
-      --shadow-hover: 0 12px 28px rgba(0, 78, 84, 0.11);
+      --border-subtle: rgba(0, 112, 120, 0.14);
       --font-primary: 'Monda', 'Tahoma', sans-serif;
-      --max-w: 1360px;
     }
 
     *, *::before, *::after {
@@ -37,9 +34,12 @@
       margin: 0;
       padding: 0;
       font-family: var(--font-primary);
-      background-color: var(--bg-page);
+      background-color: var(--bg-white);
       color: var(--text-primary);
-      line-height: 1.5;
+      line-height: 1.48;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -48,91 +48,107 @@
       text-decoration: none;
     }
 
-    button {
-      font-family: inherit;
-    }
-
     .wrap {
       width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding-inline: clamp(20px, 4vw, 52px);
+      max-width: 1940px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3vw, 40px);
     }
 
-    /* ---------- Standalone Logo (Top-Left of Homepage) ---------- */
-    .brand-logo {
-      display: block;
-      height: 50px;    /* Scales proportionally; adjust between 22px and 28px */
-      width: auto;     /* Prevents stretching or distortion */
-      min-width: 72px; /* Digital minimum width */
-      object-fit: contain;
-    }
-
-    /* ---------- 1. Split Hero Section (Full Viewport Height) ---------- */
+    /* ---------- 1. Split Hero Section (Logo only, no header bar) ---------- */
     .home-hero {
-      min-height: 100dvh;
+      flex: 1;
       display: grid;
-      grid-template-columns: minmax(280px, 0.42fr) minmax(0, 1.16fr);
-      background: var(--bg-white);
+      grid-template-columns: minmax(300px, 34%) minmax(0, 66%);
+      min-height: calc(100dvh - 58px);
+      width: 100%;
       overflow: hidden;
-      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-white);
     }
 
+    /* Left Column */
     .hero-left {
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(92px, 8vw, 120px) clamp(24px, 3.5vw, 48px) clamp(32px, 4vw, 60px);
+      padding: clamp(92px, 10vw, 124px) clamp(20px, 2.8vw, 40px) clamp(36px, 4vw, 56px);
       background: var(--bg-white);
       overflow: hidden;
-      min-width: 0;
+    }
+
+    .hero-brand {
+      position: absolute;
+      top: clamp(18px, 2.5vw, 32px);
+      left: clamp(20px, 2.8vw, 40px);
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      padding: 18px 18px 18px 0; /* Clear space around wordmark */
+    }
+
+    .hero-logo {
+      display: block;
+      height: 58px;
+      width: auto;
+      min-width: 72px;
+      object-fit: contain;
+    }
+
+    .hero-logo-fallback {
+      font-family: var(--font-primary);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ever-teal);
+      line-height: 1;
     }
 
     .hero-dot-top {
       position: absolute;
-      top: 13%;
-      left: 8%;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(255, 198, 0, 0.45);
-      pointer-events: none;
-    }
-
-    .hero-dot-mid {
-      position: absolute;
-      bottom: 24%;
-      right: 12%;
-      width: 22px;
-      height: 22px;
+      top: clamp(28px, 4vw, 48px);
+      right: clamp(20px, 2.6vw, 36px);
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: var(--prime-yellow);
       pointer-events: none;
     }
 
+    .hero-dot-mid {
+      position: absolute;
+      top: 44%;
+      left: clamp(16px, 2vw, 28px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ever-teal);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
     .hero-arches {
       position: absolute;
-      left: -30px;
-      bottom: -20px;
-      width: clamp(220px, 28vw, 360px);
+      left: 0;
+      bottom: 0;
+      width: min(320px, 78%);
       height: auto;
+      opacity: 0.22;
       pointer-events: none;
-      opacity: 0.45;
+      z-index: 0;
     }
 
     .hero-copy {
       position: relative;
       z-index: 2;
-      max-width: 490px;
-      transform: translateY(-16px);
+      max-width: 440px;
     }
 
     .hero-title {
-      margin: 0;
-      font-size: clamp(30px, 3.4vw, 46px);
+      margin: 0 0 16px;
+      font-size: clamp(28px, 2.8vw, 44px);
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.12;
       letter-spacing: -0.02em;
       color: var(--ever-teal-dark);
     }
@@ -140,192 +156,189 @@
     .hero-title .accent {
       display: block;
       color: var(--yellow-text);
+      margin-top: 6px;
     }
 
     .hero-subtitle {
-      margin: 14px 0 26px;
-      font-size: 15px;
-      line-height: 1.55;
+      margin: 0 0 26px;
+      font-size: clamp(14px, 1vw, 16px);
       color: var(--text-muted);
+      max-width: 400px;
     }
 
     .hero-cta-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 26px;
-      border-radius: 6px;
-      background: var(--ever-teal-dark);
-      color: var(--bg-white);
-      font-size: 14px;
-      font-weight: 600;
-      border: 0;
-      cursor: pointer;
-      transition: background-color 180ms ease, transform 180ms ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--ever-teal);
-      transform: translateY(-1px);
-    }
-
+    .btn-primary,
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 22px;
+      padding: 11px 20px;
       border-radius: 6px;
-      border: 1.5px solid var(--ever-teal);
-      color: var(--ever-teal);
-      background: transparent;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 180ms ease;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
     }
 
-    .btn-secondary:hover {
-      background: rgba(0, 112, 120, 0.06);
+    .btn-primary {
+      background: var(--ever-teal-dark);
+      color: var(--bg-white);
+      border: 1.5px solid var(--ever-teal-dark);
     }
 
-    /* Right 4-Strip Photo Collage */
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--ever-teal);
+      border-color: var(--ever-teal);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-white);
+      color: var(--ever-teal-dark);
+      border: 1.5px solid var(--ever-teal-dark);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: var(--bg-beige);
+      transform: translateY(-2px);
+    }
+
+    /* Right Column: 4 Highlighted Vertical Strips (expanded to 66%) */
     .hero-right {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      background: var(--bg-white);
-      height: 100dvh;
-      min-height: 520px;
-      align-items: stretch;
+      height: 100%;
+      min-height: clamp(460px, 78dvh, 820px);
     }
 
     .strip {
       position: relative;
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
+      display: flex;
+      align-items: flex-end;
       overflow: hidden;
-      background: #E8F0F0 var(--strip-bg, none) center / cover no-repeat;
-    }
-
-    .strip:focus-visible {
-      outline: 2px solid var(--prime-yellow);
-      outline-offset: -4px;
-    }
-
-    .strip::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        to top,
-        rgba(0, 56, 61, 0.92) 0%,
-        rgba(0, 56, 61, 0.48) 34%,
-        rgba(0, 56, 61, 0.08) 70%
-      );
-      transition: opacity 220ms ease;
+      padding: clamp(18px, 2vw, 28px) clamp(14px, 1.5vw, 22px) 24px;
+      color: #FFFFFF;
+      text-decoration: none;
+      background-color: var(--ever-teal-dark);
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .strip-bg-img {
       position: absolute;
       inset: 0;
-      z-index: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: transform 420ms ease;
+      object-position: center;
+      transition: transform 360ms ease;
     }
 
-    .strip:hover .strip-bg-img,
-    .strip:focus-visible .strip-bg-img {
-      transform: scale(1.04);
+    .strip-img-portrait {
+      object-position: center top;
     }
 
-    .strip-1 {
-      border-left: 4px solid var(--prime-yellow);
-    }
-
-    .strip-2 {
-      border-top: none;
-    }
-
-    .strip-3 .strip-bg-img {
-      object-position: top center;
+    /* Extended bottom-up scrim so the space below stays cohesive */
+    .strip::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to top,
+        rgba(0, 56, 61, 0.94) 0%,
+        rgba(0, 78, 84, 0.66) 44%,
+        rgba(0, 78, 84, 0.1) 100%
+      );
+      transition: opacity 240ms ease;
     }
 
     .strip-label {
-      position: absolute;
-      left: clamp(8px, 0.9vw, 12px);
-      right: clamp(8px, 0.9vw, 12px);
-      bottom: 14px;
-      z-index: 3;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      margin-bottom: 30%; /* Lifted 30% up with breathing room below */
+      padding-bottom: 10px;
+      border-bottom: 3px solid rgba(255, 198, 0, 0.85);
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+
+    .strip-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--prime-yellow);
+    }
+
+    .strip-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: clamp(9px, 0.8vw, 11px) clamp(10px, 1vw, 14px);
-      border-radius: 8px;
-      background: rgba(0, 46, 52, 0.82);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      font-size: clamp(10.5px, 0.85vw, 12px);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      line-height: 1.25;
-      transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
     }
 
     .strip-label-text {
-      flex: 1;
-      min-width: 0;
+      font-size: clamp(16px, 1.35vw, 21px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .strip-arrow {
       display: inline-grid;
       place-items: center;
       flex-shrink: 0;
-      width: clamp(22px, 1.9vw, 26px);
-      height: clamp(22px, 1.9vw, 26px);
-      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
       background: var(--prime-yellow);
       color: var(--ever-teal-dark);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
-      transition: transform 200ms ease;
+      transition: transform 220ms ease, background-color 220ms ease;
+    }
+
+    .strip:hover .strip-bg-img,
+    .strip:focus-visible .strip-bg-img {
+      transform: scale(1.05);
     }
 
     .strip:hover .strip-label,
     .strip:focus-visible .strip-label {
-      background: rgba(0, 78, 84, 0.96);
-      border-color: rgba(255, 198, 0, 0.7);
-      transform: translateY(-2px);
+      transform: translateY(-4px);
+      border-bottom-color: #FFFFFF;
     }
 
     .strip:hover .strip-arrow,
     .strip:focus-visible .strip-arrow {
       transform: translate(2px, -2px);
+      background: #FFFFFF;
+    }
+
+    .strip:focus-visible {
+      outline: 3px solid var(--prime-yellow);
+      outline-offset: -3px;
     }
 
     /* ---------- Footer ---------- */
     .site-footer {
       background: var(--ever-teal);
       color: #FFFFFF;
-      padding-block: 22px;
+      padding-top: 18px;
+		padding-bottom: 18px;
     }
 
     .footer-inner {
@@ -342,72 +355,64 @@
       letter-spacing: 0.08em;
     }
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 920px) {
+    /* ---------- Responsive Breakpoints ---------- */
+    @media (max-width: 1100px) {
       .home-hero {
         grid-template-columns: 1fr;
         min-height: auto;
       }
+
       .hero-left {
-        padding-block: 96px 44px;
+        padding: 96px clamp(20px, 5vw, 48px) 48px;
       }
-      .hero-copy {
-        transform: none;
-      }
+
       .hero-right {
-        height: 400px;
-        min-height: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: 460px;
+      }
+
+      .strip {
+        min-height: 230px;
+        padding-bottom: clamp(24px, 5vw, 44px);
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .strip-label {
+        margin-bottom: 12%;
+      }
+
+      .strip:nth-child(even) {
+        border-left: 1px solid rgba(255, 255, 255, 0.22);
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-height: 700px) and (min-width: 1101px) {
+      .hero-brand {
+        position: static;
+        padding: 0 0 18px 0;
+      }
+      .hero-left {
+        padding-top: 28px;
+        padding-bottom: 28px;
+      }
+    }
+
+    @media (max-width: 560px) {
       .hero-right {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        height: 300px;
+        grid-template-columns: 1fr;
       }
-      .strip-3,
-      .strip-4 {
-        display: none;
+
+      .strip:nth-child(even) {
+        border-left: none;
       }
-    }<br>
-.hero-left {
-  position: relative;
-}
+    }
 
-.hero-brand {
-  position: absolute;
-  top: clamp(20px, 3vw, 36px);
-  left: clamp(20px, 3vw, 0px);
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  padding: 18px; /* Clear space on all sides */
-  text-decoration: none;
-}
-
-.hero-logo {
-  display: block;
-  height: 50px;
-  width: auto;
-  min-width: 72px;
-  object-fit: contain;
-}
-
-.hero-logo-fallback {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #007078;
-  line-height: 1;
-}
-
-/* Prevent the logo from colliding with .hero-copy on short screens */
-@media (max-height: 700px) {
-  .hero-brand {
-    position: static;
-    padding: 16px 16px 0 0;
-  }
-}
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -418,16 +423,16 @@
 
       <a href="#home" class="hero-brand" aria-label="Suzlon Home">
         <img
-          src="images/Suzlon.png"
+          src="images/suzlon.png"
           alt="Suzlon"
           class="hero-logo"
           onload="this.nextElementSibling.hidden = true;"
           onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
         />
-     
+        <span class="hero-logo-fallback" hidden>SUZLON</span>
       </a>
 
-<!--      <span class="hero-dot-top" aria-hidden="true"></span>-->
+      <span class="hero-dot-top" aria-hidden="true"></span>
       <span class="hero-dot-mid" aria-hidden="true"></span>
 
       <svg class="hero-arches" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -460,8 +465,11 @@
       >
         <img src="images/shutterstock.jpg" alt="" aria-hidden="true" class="strip-bg-img" />
         <span class="strip-label">
-          <span class="strip-label-text">Self Service</span>
-          <span class="strip-arrow" aria-hidden="true">↗</span>
+          <span class="strip-eyebrow">01 · Workspace</span>
+          <span class="strip-label-row">
+            <span class="strip-label-text">Self Service</span>
+            <span class="strip-arrow" aria-hidden="true">↗</span>
+          </span>
         </span>
       </a>
 
@@ -473,8 +481,11 @@
       >
         <img src="images/Banner%201.png" alt="" aria-hidden="true" class="strip-bg-img" />
         <span class="strip-label">
-          <span class="strip-label-text">Business Apps</span>
-          <span class="strip-arrow" aria-hidden="true">↗</span>
+          <span class="strip-eyebrow">02 · Enterprise</span>
+          <span class="strip-label-row">
+            <span class="strip-label-text">Business Apps</span>
+            <span class="strip-arrow" aria-hidden="true">↗</span>
+          </span>
         </span>
       </a>
 
@@ -484,10 +495,13 @@
         class="strip strip-3"
         style="--strip-bg: url('images/Ajay-Kapur.png');"
       >
-        <img src="images/Ajay-Kapur.png" alt="" aria-hidden="true" class="strip-bg-img" />
+        <img src="images/Ajay-Kapur.png" alt="" aria-hidden="true" class="strip-bg-img strip-img-portrait" />
         <span class="strip-label">
-          <span class="strip-label-text">CEO Connect</span>
-          <span class="strip-arrow" aria-hidden="true">↗</span>
+          <span class="strip-eyebrow">03 · Leadership</span>
+          <span class="strip-label-row">
+            <span class="strip-label-text">CEO Connect</span>
+            <span class="strip-arrow" aria-hidden="true">↗</span>
+          </span>
         </span>
       </a>
 
@@ -499,8 +513,11 @@
       >
         <img src="images/S144-new.jpg" alt="" aria-hidden="true" class="strip-bg-img" />
         <span class="strip-label">
-          <span class="strip-label-text">Self Service</span>
-          <span class="strip-arrow" aria-hidden="true">↗</span>
+          <span class="strip-eyebrow">04 · Quick Access</span>
+          <span class="strip-label-row">
+            <span class="strip-label-text">Self Service</span>
+            <span class="strip-arrow" aria-hidden="true">↗</span>
+          </span>
         </span>
       </a>
     </div>
