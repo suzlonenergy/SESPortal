@@ -9,71 +9,93 @@
   <link href="https://fonts.googleapis.com/css2?family=Monda:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      /* Official Suzlon Brand Palette */
+      --ever-teal: #007078;          /* Pantone 322C 100% */
+      --ever-teal-90: #007E85;
+      --ever-teal-80: #178C92;
+      --ever-teal-70: #119CA1;
+      --ever-teal-50: #6DB7B7;
+      --teal-tint-20: #C7E2E1;
+
+      --prime-yellow: #FFC600;       /* Pantone 7548C 100% */
+      --yellow-tint-20: #FFF2CD;
+
+      --humble-beige: #F8F4E1;       /* Pantone 614C 25% */
       --bg-white: #FFFFFF;
-      --bg-beige: #F8F4E1;          /* Humble Beige */
-      --ever-teal: #007078;         /* Pantone 322C 100% */
-      --ever-teal-dark: #004E54;    /* High-contrast headline teal */
-      --teal-tint-20: #C7E2E1;      /* Pantone 322C 20% */
-      --teal-wash-soft: #E2F0F1;    /* Airy teal card wash */
-      --mint-wash: #E2F2E8;         /* Soft sage-mint wash */
-      --mist-blue: #E9F0F8;         /* Soft cool slate-blue wash */
-      --sand-wash: #FBEFE6;         /* Soft warm sand wash */
-      --prime-yellow: #FFC600;      /* Pantone 7548C 100% */
-      --yellow-tint-20: #FFF2CD;    /* Pantone 7548C 20% */
-      --yellow-text: #B88600;       /* Accessible gold text on light bg */
-      --text-primary: #1F3234;
-      --text-muted: #4A5A5C;
-      --border-subtle: rgba(0, 112, 120, 0.14);
-      --border-hover: rgba(0, 112, 120, 0.36);
-      --shadow-hover: 0 14px 30px rgba(0, 78, 84, 0.11);
+
+      /* Official Secondary Accents */
+      --electric-cyan: #0083C1;      /* Pantone 7460C */
+      --cyan-tint: #69C0E0;
+      --sure-orange: #EE7623;        /* Pantone 158C */
+      --emergent-green: #61A60E;     /* Pantone 369C */
+      --green-light: #94C163;        /* 70% tint for match/status metadata */
+
+      /* Dark Streaming Surfaces (Ever Teal Theatre) */
+      --canvas-deep: #021417;
+      --canvas-mid: #042227;
+      --surface-card: #082F35;
+      --surface-glass: rgba(3, 30, 34, 0.72);
+      --border-hair: rgba(199, 226, 225, 0.14);
+      --border-bright: rgba(255, 198, 0, 0.65);
+
+      /* Text tokens for dark cards (unchanged) */
+      --text-primary: #F8F4E1;
+      --text-muted: rgba(248, 244, 225, 0.72);
+      --text-dim: rgba(199, 226, 225, 0.62);
+
+      /* Contrast tokens for Humble Beige page canvas */
+      --text-on-light: #042227;
+      --text-on-light-muted: rgba(4, 34, 39, 0.72);
+      --text-on-light-dim: rgba(4, 34, 39, 0.62);
+      --border-on-light: rgba(0, 112, 120, 0.22);
+
+      /* Top-Right Chamfer Geometry */
+      --cut-hero: 28px;
+      --cut-card: 20px;
+      --cut-btn: 10px;
+      --cut-sm: 7px;
+
       --font-primary: 'Monda', 'Tahoma', sans-serif;
-      --page-pad: clamp(16px, 2vw, 28px);
+      --page-pad: clamp(16px, 2.4vw, 34px);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
+      border-radius: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       padding: 0;
       font-family: var(--font-primary);
-      background-color: var(--bg-white);
-      color: var(--text-primary);
-      line-height: 1.46;
+      background: var(--humble-beige);
+      color: var(--text-on-light);
+      line-height: 1.45;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input {
-      font-family: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
 
     .wrap-full {
       width: 100%;
       padding-inline: var(--page-pad);
     }
 
-    /* ---------- Top Header Bar (capital-'S' clear space around SUZLON wordmark) ---------- */
+    /* ---------- Header (Borderless Frosted Humble Beige) ---------- */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 60;
+      background: rgba(248, 244, 225, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 112, 120, 0.14);
     }
 
     .header-inner {
@@ -89,20 +111,25 @@
       display: inline-flex;
       align-items: center;
       flex-shrink: 0;
-      /* Clear space >= capital 'S' height (~18px) on all four sides */
-      padding: 18px 18px 18px 0;
+      padding: 12px 16px 12px 0;
+      transition: background-color 180ms ease;
+    }
+
+    /* Primary teal logo sits natively on beige header */
+    .brand-link.has-light-pad {
+      background: transparent;
+      padding: 10px 18px 10px 0;
     }
 
     .brand-logo {
       display: block;
-      height: 50px;    /* Scales proportionally; adjust between 22px and 28px */
-      width: auto;     /* Prevents stretching or distortion */
-      min-width: 72px; /* Digital minimum width */
+      height: 40px;
+      width: auto;
+      min-width: 72px;
       object-fit: contain;
     }
 
     .brand-fallback {
-      font-family: var(--font-primary);
       font-size: 20px;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -118,165 +145,66 @@
     }
 
     .nav-link {
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 12.5px;
+      padding: 8px 13px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--text-on-light-muted);
       position: relative;
       transition: color 180ms ease, background-color 180ms ease;
     }
 
     .nav-link:hover {
-      color: var(--ever-teal-dark);
-      background: rgba(0, 112, 120, 0.07);
+      color: var(--ever-teal);
+      background: rgba(0, 112, 120, 0.08);
     }
 
     .nav-link.active {
-      color: var(--ever-teal-dark);
+      color: #00393E;
       font-weight: 700;
     }
 
     .nav-link.active::after {
       content: "";
       position: absolute;
-      left: 12px;
-      right: 12px;
+      left: 13px;
+      right: 13px;
       bottom: 2px;
       height: 3px;
-      border-radius: 2px;
       background: var(--prime-yellow);
     }
 
     .nav-logout {
       color: var(--ever-teal);
+      font-weight: 700;
     }
 
     .user-chip {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--ever-teal-dark);
+      color: #00393E;
       white-space: nowrap;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--bg-beige);
-      border: 1px solid var(--border-subtle);
+      padding: 7px 14px;
+      background: var(--teal-tint-20);
+      clip-path: polygon(0 0, calc(100% - var(--cut-sm)) 0, 100% var(--cut-sm), 100% 100%, 0 100%);
     }
 
-    /* ---------- Compact Intro Strip with Sum Design Device ---------- */
-    .page-intro {
-      position: relative;
-      background: var(--bg-white);
-      border-bottom: 1px solid var(--border-subtle);
-      padding-block: clamp(18px, 2.4vw, 28px);
-      overflow: hidden;
-    }
-
-    .sum-accent {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .sum-accent::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: clamp(36px, 5vw, 90px);
-      width: 1px;
-      background: rgba(255, 198, 0, 0.55);
-    }
-
-    .sum-accent::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 32px;
-      height: 1px;
-      background: rgba(0, 112, 120, 0.16);
-    }
-
-    .sum-bars {
-      position: absolute;
-      top: 32px;
-      right: clamp(36px, 5vw, 90px);
-      width: 0;
-      height: 0;
-    }
-
-    .sum-bars span {
-      position: absolute;
-      border-radius: 999px;
-    }
-
-    .sb-t { width: 4px; height: 20px; left: -1.5px; bottom: 5px; background: var(--ever-teal); }
-    .sb-b { width: 4px; height: 20px; left: -1.5px; top: 5px; background: var(--prime-yellow); }
-    .sb-l { width: 20px; height: 4px; right: 5px; top: -1.5px; background: var(--prime-yellow); }
-    .sb-r { width: 20px; height: 4px; left: 5px; top: -1.5px; background: var(--ever-teal); }
-
-    .intro-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .breadcrumb {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ever-teal);
-      margin-bottom: 4px;
-    }
-
-    .breadcrumb a:hover {
-      text-decoration: underline;
-    }
-
-    .page-title {
-      margin: 0;
-      font-size: clamp(26px, 2.7vw, 38px);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: var(--ever-teal-dark);
-    }
-
-    .page-title .accent {
-      color: var(--yellow-text);
-    }
-
-    .page-subtitle {
-      margin: 4px 0 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* ---------- Search & Filter Toolbar ---------- */
+    /* ---------- Search & Filter Bar ---------- */
     .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      padding-block: 16px 18px;
+      padding-block: 16px 20px;
     }
 
     .search-box {
       position: relative;
-      flex: 1 1 260px;
+      flex: 1 1 280px;
       max-width: 390px;
     }
 
@@ -293,19 +221,20 @@
 
     .search-input {
       width: 100%;
-      padding: 9px 14px 9px 40px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border-subtle);
+      padding: 10px 16px 10px 42px;
+      border: 1px solid var(--border-on-light);
       background: var(--bg-white);
-      color: var(--text-primary);
+      color: var(--text-on-light);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
+      clip-path: polygon(0 0, calc(100% - var(--cut-btn)) 0, 100% var(--cut-btn), 100% 100%, 0 100%);
+      transition: border-color 180ms ease, background-color 180ms ease;
     }
 
+    .search-input::placeholder { color: rgba(4, 34, 39, 0.52); }
     .search-input:focus {
       border-color: var(--ever-teal);
-      box-shadow: 0 0 0 3px rgba(0, 112, 120, 0.12);
+      background: var(--bg-white);
     }
 
     .filter-row {
@@ -316,325 +245,625 @@
     }
 
     .filter-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-subtle);
+      padding: 8px 16px;
+      border: 1px solid var(--border-on-light);
       background: var(--bg-white);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 600;
+      color: #004E54;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      clip-path: polygon(0 0, calc(100% - var(--cut-sm)) 0, 100% var(--cut-sm), 100% 100%, 0 100%);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
     }
 
     .filter-pill:hover {
+      color: #00393E;
       border-color: var(--ever-teal);
-      color: var(--ever-teal-dark);
+      background: var(--teal-tint-20);
     }
 
     .filter-pill.active {
-      background: var(--ever-teal-dark);
-      border-color: var(--ever-teal-dark);
-      color: var(--bg-white);
-    }
-
-    /* ---------- Full-Width Workspace: 3-Col Collage + Leadership/Quick Links Sidebar ---------- */
-    .main-content {
-      flex: 1;
-      padding-bottom: clamp(28px, 3vw, 44px);
-    }
-
-    .portal-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 292px;
-      gap: 18px;
-      align-items: start;
-      width: 100%;
-    }
-
-    /* ---------- 18-Tile Interlocking Editorial Collage Grid (3 cols × 9 rows = 27 cells, zero gaps) ---------- */
-    .collage-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-rows: minmax(208px, auto);
-      gap: 14px;
-      width: 100%;
-    }
-
-    /* Row 1–3 (exact reference collage silhouette) */
-    .t-people     { grid-column: 1 / span 2; grid-row: 1;          background: var(--mist-blue); }
-    .t-travel     { grid-column: 3;          grid-row: 1 / span 2; background: var(--yellow-tint-20); }
-    .t-suraksha   { grid-column: 1;          grid-row: 2 / span 2; background: var(--teal-tint-20); }
-    .t-helpdesk   { grid-column: 2;          grid-row: 2;          background: var(--sand-wash); }
-    .t-it         { grid-column: 2 / span 2; grid-row: 3;          background: var(--mint-wash); }
-
-    /* Row 4–5 */
-    .t-esg        { grid-column: 1 / span 2; grid-row: 4;          background: var(--mint-wash); }
-    .t-sehat      { grid-column: 3;          grid-row: 4 / span 2; background: var(--yellow-tint-20); }
-    .t-spectrum   { grid-column: 1;          grid-row: 5;          background: var(--mist-blue); }
-    .t-donation   { grid-column: 2;          grid-row: 5;          background: var(--sand-wash); }
-
-    /* Row 6–7 */
-    .t-facts      { grid-column: 1;          grid-row: 6 / span 2; background: var(--teal-tint-20); }
-    .t-expenses   { grid-column: 2 / span 2; grid-row: 6;          background: var(--bg-beige); }
-    .t-car        { grid-column: 2;          grid-row: 7;          background: var(--teal-wash-soft); }
-    .t-foreign    { grid-column: 3;          grid-row: 7;          background: var(--mist-blue); }
-
-    /* Row 8–9 */
-    .t-cqm        { grid-column: 1 / span 2; grid-row: 8;          background: var(--bg-beige); }
-    .t-ncr        { grid-column: 3;          grid-row: 8;          background: var(--sand-wash); }
-    .t-stationery { grid-column: 1;          grid-row: 9;          background: var(--yellow-tint-20); }
-    .t-ship       { grid-column: 2;          grid-row: 9;          background: var(--teal-wash-soft); }
-    .t-gta        { grid-column: 3;          grid-row: 9;          background: var(--mint-wash); }
-
-    /* Flattened uniform grid when searching or filtering */
-    .collage-grid.is-filtered {
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      grid-auto-rows: minmax(210px, auto);
-    }
-
-    .collage-grid.is-filtered .tile {
-      grid-column: auto !important;
-      grid-row: auto !important;
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .collage-grid.is-filtered .tile-wide .tile-art,
-    .collage-grid.is-filtered .tile-tall .tile-art {
-      display: none;
-    }
-
-    /* ---------- Tile Styles ---------- */
-    .tile {
-      position: relative;
-      display: flex;
-      justify-content: space-between;
-      padding: clamp(20px, 2vw, 28px);
-      border-radius: 10px;
-      border: 1px solid rgba(0, 78, 84, 0.09);
-      overflow: hidden;
-      scroll-margin-top: 96px;
-      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-    }
-
-    .tile:hover,
-    .tile:focus-visible {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-      border-color: var(--border-hover);
-      outline: none;
-    }
-
-    .tile:focus-visible {
-      box-shadow: 0 0 0 3px rgba(255, 198, 0, 0.85), var(--shadow-hover);
-    }
-
-    .tile.is-highlighted {
-      box-shadow: 0 0 0 3px var(--prime-yellow), var(--shadow-hover);
-      border-color: var(--ever-teal);
-    }
-
-    .tile-wide {
-      flex-direction: row;
-      align-items: center;
-      gap: clamp(16px, 2vw, 32px);
-    }
-
-    .tile-tall,
-    .tile-compact {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 14px;
-    }
-
-    .tile-corner {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 4;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      display: inline-grid;
-      place-items: center;
-      color: var(--ever-teal-dark);
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(0, 78, 84, 0.14);
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: background-color 200ms ease, transform 200ms ease;
-    }
-
-    .tile:hover .tile-corner,
-    .tile:focus-visible .tile-corner {
       background: var(--prime-yellow);
       border-color: var(--prime-yellow);
-      transform: translate(2px, -2px);
+      color: #022024;
     }
 
-    .tile-copy {
+    /* ---------- Main Content ---------- */
+    .main-content {
+      flex: 1;
+      padding-bottom: clamp(32px, 4vw, 52px);
+    }
+
+    /* Reusable Top-Right Cut Accent Line */
+    .cut-card {
       position: relative;
-      z-index: 2;
+      clip-path: polygon(0 0, calc(100% - var(--cut-card)) 0, 100% var(--cut-card), 100% 100%, 0 100%);
+      overflow: hidden;
+    }
+
+    .cut-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: var(--cut-card);
+      height: var(--cut-card);
+      z-index: 6;
+      pointer-events: none;
+      background: linear-gradient(225deg, transparent 48%, rgba(255, 198, 0, 0.55) 50%, rgba(255, 198, 0, 0.55) 59%, transparent 61%);
+      opacity: 0.55;
+      transition: opacity 220ms ease;
+    }
+
+    .cut-card:hover::before,
+    .cut-card:focus-visible::before {
+      opacity: 1;
+    }
+
+    /* ---------- Netflix Top Showcase Row (Hero + 2 Portrait Spotlights) ---------- */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.55fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 34px;
+      align-items: stretch;
+    }
+
+    .hero-wrap {
+      filter: drop-shadow(0 14px 26px rgba(0, 38, 42, 0.22));
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 430px;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      min-width: 0;
-      padding-right: 32px;
+      justify-content: flex-end;
+      padding: clamp(24px, 3vw, 42px);
+      background: linear-gradient(125deg, #003A40 0%, #007078 52%, #002327 100%);
+      clip-path: polygon(0 0, calc(100% - var(--cut-hero)) 0, 100% var(--cut-hero), 100% 100%, 0 100%);
+      overflow: hidden;
     }
 
-    .tile-wide .tile-copy {
-      flex: 1 1 56%;
-      padding-right: 0;
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: var(--cut-hero);
+      height: var(--cut-hero);
+      z-index: 6;
+      pointer-events: none;
+      background: linear-gradient(225deg, transparent 49%, var(--prime-yellow) 50%, var(--prime-yellow) 57%, transparent 59%);
+      opacity: 0.85;
     }
 
-    .tile-tag {
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      opacity: 0.78;
+      transition: opacity 380ms ease, transform 520ms ease;
+    }
+
+    .hero-card:hover .hero-bg-img {
+      transform: scale(1.03);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(2, 20, 23, 0.96) 0%, rgba(2, 20, 23, 0.84) 38%, rgba(2, 20, 23, 0.34) 72%, rgba(2, 20, 23, 0.14) 100%),
+        linear-gradient(0deg, rgba(2, 20, 23, 0.94) 0%, rgba(2, 20, 23, 0.12) 48%, rgba(2, 20, 23, 0.30) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .series-eyebrow {
       display: inline-flex;
-      align-self: flex-start;
-      margin-bottom: 10px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(0, 78, 84, 0.1);
-      color: var(--ever-teal-dark);
-      font-size: 10.5px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--humble-beige);
+    }
+
+    .brand-pip {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      background: var(--prime-yellow);
+      color: #022024;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+      clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
+    }
+
+    .hero-logo-slot {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .hero-logo-slot img {
+      height: 44px;
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+      background: transparent;
+      display: block;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(30px, 3.3vw, 48px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--bg-white);
+      text-transform: uppercase;
+    }
+
+    .hero-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--humble-beige);
+    }
+
+    .match-badge {
+      color: var(--green-light);
+      font-weight: 700;
+    }
+
+    .meta-chip {
+      padding: 1px 7px;
+      border: 1px solid rgba(248, 244, 225, 0.35);
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
-    .tile-headline {
-      margin: 0 0 6px;
-      font-size: clamp(17.5px, 1.45vw, 22.5px);
-      font-weight: 700;
-      line-height: 1.22;
-      letter-spacing: -0.01em;
-      color: var(--ever-teal-dark);
+    .hero-tags {
+      font-size: 12px;
+      color: var(--teal-tint-20);
+      letter-spacing: 0.03em;
     }
 
-    .tile-wide .tile-headline,
-    .tile-tall .tile-headline {
-      font-size: clamp(20px, 1.65vw, 25px);
+    .hero-desc {
+      margin: 2px 0 8px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(248, 244, 225, 0.88);
+      max-width: 440px;
     }
 
-    .tile-meta {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-      max-width: 420px;
-    }
-
-    .tile-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ever-teal-dark);
-    }
-
-    .tile-wide .tile-cta {
-      margin-top: 12px;
-      padding-top: 0;
-    }
-
-    .tile:hover .tile-cta {
-      color: var(--ever-teal);
-    }
-
-    /* Compact tile mini icon badge */
-    .tile-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: inline-grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(0, 78, 84, 0.12);
-      color: var(--ever-teal-dark);
-      margin-bottom: 10px;
-      flex-shrink: 0;
-    }
-
-    .tile-badge svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    /* Feature artwork + striped editorial accent disc */
-    .tile-art {
-      position: relative;
-      z-index: 1;
+    .hero-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      pointer-events: none;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .tile-wide .tile-art {
-      flex: 0 0 clamp(140px, 16vw, 215px);
-      height: 150px;
-      margin-right: 12px;
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 26px;
+      background: var(--humble-beige);
+      color: #022024;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - var(--cut-btn)) 0, 100% var(--cut-btn), 100% 100%, 0 100%);
+      transition: background-color 180ms ease, transform 180ms ease;
     }
 
-    .tile-tall .tile-art {
-      margin-top: auto;
-      height: clamp(165px, 15vw, 215px);
-      width: 100%;
-      align-items: flex-end;
-      margin-bottom: -16px;
+    .btn-play:hover {
+      background: var(--prime-yellow);
+      transform: translateY(-2px);
     }
 
-    .deco-disc {
+    .btn-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      background: rgba(0, 78, 84, 0.65);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: var(--humble-beige);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(199, 226, 225, 0.34);
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - var(--cut-btn)) 0, 100% var(--cut-btn), 100% 100%, 0 100%);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-info:hover {
+      background: rgba(0, 112, 120, 0.85);
+      border-color: var(--prime-yellow);
+    }
+
+    .hero-dots {
       position: absolute;
-      border-radius: 50%;
-      background: repeating-linear-gradient(
-        -45deg,
-        #FFC600 0px,
-        #FFC600 4px,
-        #E0AD00 4px,
-        #E0AD00 6px
-      );
-      opacity: 0.88;
-      z-index: 0;
+      right: 26px;
+      bottom: 24px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .deco-disc-teal {
-      background: repeating-linear-gradient(
-        45deg,
-        rgba(0, 112, 120, 0.24) 0px,
-        rgba(0, 112, 120, 0.24) 3px,
-        transparent 3px,
-        transparent 7px
-      );
+    .hero-dot {
+      width: 10px;
+      height: 10px;
+      border: none;
+      padding: 0;
+      background: rgba(248, 244, 225, 0.34);
+      cursor: pointer;
+      transition: width 220ms ease, background-color 220ms ease;
     }
 
-    .tile-svg {
-      position: relative;
-      z-index: 1;
+    .hero-dot.active {
+      width: 26px;
+      background: var(--prime-yellow);
+    }
+
+    /* Spotlight Tall Portrait Cards (Top Right 2) */
+    .spotlight-wrap {
+      filter: drop-shadow(0 12px 22px rgba(0, 38, 42, 0.20));
+      transition: transform 240ms ease, filter 240ms ease;
+    }
+
+    .spotlight-wrap:hover {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 18px 28px rgba(0, 38, 42, 0.28));
+    }
+
+    .spotlight-card {
+      height: 100%;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      background: linear-gradient(160deg, #005860 0%, #032227 100%);
+    }
+
+    .spotlight-card.alt-amber {
+      background: linear-gradient(160deg, #004E54 0%, #1F2E22 60%, #031B1F 100%);
+    }
+
+    .card-bg-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: auto;
-      max-height: 100%;
-      transition: transform 280ms ease;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      opacity: 0.72;
+      transition: transform 420ms ease, opacity 280ms ease;
     }
 
-    .tile:hover .tile-svg {
-      transform: scale(1.04) translateY(-2px);
+    .spotlight-card:hover .card-bg-img,
+    .poster-card:hover .card-bg-img {
+      transform: scale(1.06);
+      opacity: 0.90;
     }
 
-    /* Drop-in real app logo/photo class inside .tile-art */
-    .tile-photo {
-      position: relative;
+    .portrait-scrim {
+      position: absolute;
+      inset: 0;
       z-index: 1;
-      max-width: 100%;
-      max-height: 100%;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 20, 23, 0.42) 0%,
+        rgba(2, 20, 23, 0.14) 36%,
+        rgba(2, 20, 23, 0.86) 72%,
+        rgba(2, 20, 23, 0.98) 100%
+      );
+    }
+
+    /* ---------- Transparent Logo Slot (Zero Background / Zero Border) ---------- */
+    .tile-logo {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      height: 38px;
+      width: auto;
+      max-width: 132px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .tile-logo img {
+      height: 100%;
+      width: auto;
+      max-width: 132px;
       object-fit: contain;
+      object-position: left center;
+      background: transparent;
       display: block;
+    }
+
+    .tile-logo-fallback {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-tint-20);
+      background: transparent;
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: clamp(19px, 1.45vw, 24px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--bg-white);
+      text-transform: uppercase;
+    }
+
+    .card-match {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-light);
+    }
+
+    .card-tags {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ---------- Lower Shelves (Netflix New & Popular Rows) ---------- */
+    .shelf-section {
+      margin-bottom: 34px;
+    }
+
+    .shelf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .shelf-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(17px, 1.4vw, 21px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #042227;
+    }
+
+    .shelf-title .chevron {
+      color: var(--ever-teal);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .shelf-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-on-light-dim);
+    }
+
+    /* 6-Column Equal-Weight Portrait Poster Row */
+    .poster-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* Smoothly flatten all shelves into one tight 6-col grid while searching/filtering */
+    .shelves-wrap.is-filtered {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .shelves-wrap.is-filtered .shelf-section,
+    .shelves-wrap.is-filtered .poster-row {
+      display: contents;
+    }
+
+    .shelves-wrap.is-filtered .shelf-head {
+      display: none;
+    }
+
+    .filter-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #004E54;
+    }
+
+    .filter-status-bar.visible {
+      display: flex;
+    }
+
+    /* Individual Poster Tile Wrapper (preserves drop shadow outside clip-path) */
+    .tile-wrap {
+      filter: drop-shadow(0 10px 18px rgba(0, 38, 42, 0.16));
+      transition: transform 220ms ease, filter 220ms ease;
+    }
+
+    .tile-wrap:hover,
+    .tile-wrap:focus-within {
+      transform: translateY(-5px);
+      filter: drop-shadow(0 16px 24px rgba(0, 38, 42, 0.26));
+      z-index: 4;
+    }
+
+    .tile-wrap.is-highlighted {
+      filter: drop-shadow(0 0 0 rgba(0,0,0,0)) drop-shadow(0 0 14px rgba(255, 198, 0, 0.85));
+      transform: translateY(-5px);
+    }
+
+    .poster-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 288px;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      height: 100%;
+      padding: 16px 14px 16px;
+      scroll-margin-top: 96px;
+      background: linear-gradient(160deg, #005860 0%, #031E22 100%);
+    }
+
+    /* Official Suzlon Extended Backdrop Gradients (looks rich before PNGs/JPGs load) */
+    .tone-teal   { background: linear-gradient(165deg, #007078 0%, #04282E 58%, #021417 100%); }
+    .tone-cyan   { background: linear-gradient(165deg, #005B84 0%, #042A36 60%, #021417 100%); }
+    .tone-green  { background: linear-gradient(165deg, #325C1F 0%, #082B28 60%, #021417 100%); }
+    .tone-amber  { background: linear-gradient(165deg, #7A4B16 0%, #1C2624 62%, #021417 100%); }
+    .tone-slate  { background: linear-gradient(165deg, #175C61 0%, #072227 60%, #021417 100%); }
+    .tone-deep   { background: linear-gradient(165deg, #004987 0%, #052631 60%, #021417 100%); }
+
+    /* Bottom Prime Yellow Hover Rule */
+    .poster-card::after,
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--prime-yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      z-index: 5;
+      transition: transform 240ms ease;
+    }
+
+    .poster-card:hover::after,
+    .poster-card:focus-visible::after,
+    .spotlight-card:hover::after,
+    .spotlight-card:focus-visible::after,
+    .tile-wrap.is-highlighted .poster-card::after {
+      transform: scaleX(1);
+    }
+
+    .poster-card .tile-logo {
+      height: 34px;
+      max-width: 118px;
+    }
+
+    .poster-card .tile-logo img {
+      max-width: 118px;
+    }
+
+    .poster-card .card-title {
+      font-size: clamp(14.5px, 1.08vw, 17px);
+      line-height: 1.15;
+    }
+
+    .poster-card .card-desc {
+      margin: 0;
+      font-size: 11.2px;
+      line-height: 1.35;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .card-cta {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--prime-yellow);
+      transition: transform 180ms ease;
+    }
+
+    .poster-card:hover .card-cta { transform: translateX(3px); }
+
+    .info-icon-btn {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      place-items: center;
+      background: rgba(248, 244, 225, 0.14);
+      border: 1px solid rgba(248, 244, 225, 0.28);
+      color: var(--humble-beige);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .info-icon-btn:hover {
+      background: var(--prime-yellow);
+      border-color: var(--prime-yellow);
+      color: #022024;
     }
 
     .empty-state {
@@ -642,157 +871,129 @@
       grid-column: 1 / -1;
       padding: 48px 24px;
       text-align: center;
-      border-radius: 10px;
-      background: var(--bg-beige);
-      border: 1px dashed var(--border-hover);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed rgba(0, 112, 120, 0.35);
+      color: var(--text-on-light);
+      margin-bottom: 28px;
     }
 
-    .empty-state.visible {
-      display: block;
-    }
+    .empty-state.visible { display: block; }
 
-    /* ---------- Right Sidebar (CEO Connect, CHRO Connect, Quick Links) ---------- */
-    .portal-sidebar {
-      position: sticky;
-      top: 92px;
-      display: flex;
-      flex-direction: column;
+    /* ---------- Leadership Connect & Quick Links Rail ---------- */
+    .connect-rail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
       gap: 14px;
+      margin-top: 10px;
     }
 
-    .side-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 20px 18px;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
-    }
-
-    .side-leader {
+    .leader-card {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      background: var(--bg-beige);
-      border-top: 3px solid var(--ever-teal);
+      justify-content: flex-end;
+      min-height: 290px;
+      padding: 18px;
+      background: linear-gradient(160deg, #00666E 0%, #031B1F 100%);
     }
 
-    .side-leader:hover {
-      border-color: var(--border-hover);
-      border-top-color: var(--prime-yellow);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .avatar-ring {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: var(--teal-tint-20);
-      border: 3px solid var(--bg-white);
-      box-shadow: 0 4px 12px rgba(0, 78, 84, 0.12);
-      margin-bottom: 12px;
-      display: grid;
-      place-items: center;
-    }
-
-    .avatar-fallback {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--ever-teal-dark);
-      letter-spacing: 0.04em;
-    }
-
-    .avatar-ring img {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .leader-card .card-bg-img {
       object-position: top center;
-      display: block;
+      opacity: 0.88;
     }
 
-    .leader-title {
-      margin: 0;
-      font-size: 14.5px;
+    .leader-card:hover .card-bg-img {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+
+    .leader-role {
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--ever-teal-dark);
+      color: var(--prime-yellow);
     }
 
-    .leader-action {
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ever-teal);
-    }
-
-    .quick-links-card h2 {
-      margin: 0 0 12px;
-      font-size: 15px;
+    .leader-name {
+      margin: 2px 0 4px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--ever-teal-dark);
+      color: var(--bg-white);
+      text-transform: uppercase;
+    }
+
+    .quick-links-panel {
+      padding: 20px 22px;
+      background: rgba(6, 37, 42, 0.94);
+      border: 1px solid var(--border-hair);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quick-links-panel h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--humble-beige);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .quick-links-card h2::after {
+    .quick-links-panel h2::after {
       content: "";
-      width: 24px;
+      width: 34px;
       height: 3px;
-      border-radius: 2px;
       background: var(--prime-yellow);
     }
 
-    .quick-list {
+    .quick-grid {
       list-style: none;
       margin: 0;
       padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
     }
 
-    .quick-list li + li {
-      border-top: 1px solid rgba(0, 112, 120, 0.1);
-    }
-
-    .quick-list a {
+    .quick-grid a {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 4px;
-      font-size: 13px;
+      padding: 10px 12px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: var(--text-primary);
-      transition: color 160ms ease, padding-left 160ms ease;
+      color: var(--humble-beige);
+      background: rgba(0, 112, 120, 0.22);
+      border: 1px solid rgba(199, 226, 225, 0.12);
+      clip-path: polygon(0 0, calc(100% - var(--cut-sm)) 0, 100% var(--cut-sm), 100% 100%, 0 100%);
+      transition: background-color 180ms ease, border-color 180ms ease, padding-left 180ms ease;
     }
 
-    .quick-list a:hover {
-      color: var(--ever-teal);
-      padding-left: 8px;
+    .quick-grid a:hover {
+      background: rgba(0, 112, 120, 0.56);
+      border-color: var(--prime-yellow);
+      padding-left: 16px;
     }
 
-    .quick-list a span:last-child {
-      color: var(--ever-teal);
+    .quick-grid a::after {
+      content: "→";
+      color: var(--prime-yellow);
       font-weight: 700;
-      font-size: 13px;
     }
+
+    .quick-grid a[href="#"]::after { content: "↗"; }
 
     /* ---------- Return Banner & Footer ---------- */
     .return-bar {
-      margin-top: 20px;
-      padding: 16px 22px;
-      border-radius: 10px;
-      background: var(--bg-beige);
-      border: 1px solid var(--border-subtle);
+      margin-top: 28px;
+      padding: 18px 24px;
+      background: rgba(6, 37, 42, 0.94);
+      border: 1px solid var(--border-hair);
       border-left: 4px solid var(--prime-yellow);
       display: flex;
       align-items: center;
@@ -803,12 +1004,12 @@
 
     .return-copy strong {
       display: block;
-      color: var(--ever-teal-dark);
+      color: var(--bg-white);
       font-size: 14.5px;
     }
 
     .return-copy span {
-      font-size: 13px;
+      font-size: 12.8px;
       color: var(--text-muted);
     }
 
@@ -816,17 +1017,18 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 18px;
-      border-radius: 6px;
-      background: var(--ever-teal-dark);
+      padding: 10px 20px;
+      background: var(--ever-teal);
       color: var(--bg-white);
       font-size: 13px;
-      font-weight: 600;
-      transition: background-color 180ms ease;
+      font-weight: 700;
+      clip-path: polygon(0 0, calc(100% - var(--cut-btn)) 0, 100% var(--cut-btn), 100% 100%, 0 100%);
+      transition: background-color 180ms ease, color 180ms ease;
     }
 
     .btn-back:hover {
-      background: var(--ever-teal);
+      background: var(--prime-yellow);
+      color: #022024;
     }
 
     .site-footer {
@@ -844,90 +1046,153 @@
       font-size: 12.5px;
     }
 
-    .footer-promise {
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
     }
 
-    /* ---------- Responsive Breakpoints ---------- */
-    @media (max-width: 1240px) {
-      .portal-shell {
-        grid-template-columns: 1fr;
-      }
-      .portal-sidebar {
-        position: static;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+    /* ---------- App Details Modal ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(1, 13, 15, 0.82);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
     }
 
-    @media (max-width: 960px) {
-      .collage-grid {
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background: #05262B;
+      border: 1px solid rgba(199, 226, 225, 0.22);
+      clip-path: polygon(0 0, calc(100% - var(--cut-hero)) 0, 100% var(--cut-hero), 100% 100%, 0 100%);
+      overflow: hidden;
+    }
+
+    .modal-banner {
+      position: relative;
+      height: 210px;
+      background: linear-gradient(125deg, #005D65 0%, #021B1F 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 24px;
+    }
+
+    .modal-banner img.modal-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 28px;
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: rgba(2, 20, 23, 0.78);
+      border: 1px solid rgba(248, 244, 225, 0.3);
+      color: var(--humble-beige);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--prime-yellow);
+      color: #022024;
+      border-color: var(--prime-yellow);
+    }
+
+    .modal-body {
+      padding: 22px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1280px) {
+      .poster-row,
+      .shelves-wrap.is-filtered {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .poster-card { aspect-ratio: auto; min-height: 260px; }
+    }
+
+    @media (max-width: 1024px) {
+      .showcase-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: minmax(200px, auto);
       }
-      .collage-grid .tile {
-        grid-column: span 1 !important;
-        grid-row: auto !important;
-        flex-direction: column;
-        align-items: stretch;
+      .hero-wrap {
+        grid-column: 1 / -1;
       }
-      .tile-wide .tile-art,
-      .tile-tall .tile-art {
-        flex: none;
-        height: 140px;
-        margin: 8px 0 0;
+      .spotlight-card {
+        min-height: 300px;
       }
-      .portal-sidebar {
+      .connect-rail {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .quick-links-card {
+      .quick-links-panel {
         grid-column: 1 / -1;
       }
     }
 
-    @media (max-width: 640px) {
-      .sum-accent {
-        display: none;
+    @media (max-width: 720px) {
+      .poster-row,
+      .shelves-wrap.is-filtered {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
-      .brand-link {
-        padding: 12px 12px 12px 0;
-      }
-      .collage-grid {
-        grid-template-columns: 1fr;
-      }
-      .portal-sidebar {
-        grid-template-columns: 1fr;
-      }
-      .search-box {
-        max-width: none;
-        width: 100%;
-      }
-      .user-chip {
-        display: none;
-      }
+      .hero-card { min-height: 360px; }
+      .hero-dots { right: 18px; bottom: 16px; }
+      .search-box { max-width: none; width: 100%; }
+      .user-chip { display: none; }
+      .quick-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+      .connect-rail { grid-template-columns: 1fr; }
+      .poster-card { min-height: 230px; padding: 14px 12px; }
+      .top-nav { gap: 2px; }
+      .nav-link { padding: 6px 8px; font-size: 11px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-      }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
+
 </head>
 <body>
-
-  <!-- Header -->
   <header class="site-header">
     <div class="wrap-full header-inner">
-      <a class="brand-link" href="index.html" aria-label="Suzlon SES Portal Home">
+      <a class="brand-link" id="brandLink" href="index.html" aria-label="Suzlon SES Portal Home">
         <img
-          src="images/Suzlon.png"
+          src="images/suzlon-white.png"
           alt="Suzlon"
           class="brand-logo"
-          onload="this.nextElementSibling.hidden = true;"
-          onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+          onerror="if(!this.dataset.triedPrimary){this.dataset.triedPrimary='1';this.src='images/suzlon.png';this.parentElement.classList.add('has-light-pad');}else{this.hidden=true;this.nextElementSibling.hidden=false;}"
         />
+        <span class="brand-fallback" hidden>SUZLON</span>
       </a>
 
       <nav class="top-nav" aria-label="Portal Navigation">
@@ -943,24 +1208,16 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="main-content">
     <div class="wrap-full">
-
-      <!-- Search & Filter Toolbar -->
+      <!-- Search & Category Filter Strip -->
       <div class="toolbar">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input
-            type="search"
-            id="appSearch"
-            class="search-input"
-            placeholder="Search all 18 self-service apps..."
-            aria-label="Search self-service apps"
-          />
+          <input type="search" id="appSearch" class="search-input" placeholder="Search all 18 self-service apps..." aria-label="Search self-service apps" />
         </div>
 
         <div class="filter-row" role="group" aria-label="Filter applications by category">
@@ -972,408 +1229,541 @@
         </div>
       </div>
 
-      <!-- Full-Width Shell: Collage Grid + Leadership & Quick Links Sidebar -->
-      <div class="portal-shell">
+      <!-- Top Netflix-Style Spotlight Showcase (Hero Banner + 2 Tall Portrait Tiles) -->
+      <section class="showcase-grid" id="showcaseSection" aria-label="Featured Self Service Applications">
+        <div class="hero-wrap">
+          <article class="hero-card" id="heroCard">
+            <img class="hero-bg-img" id="heroImg" src="images/peopleone.jpg" alt="" onerror="this.style.opacity='0'" />
+            <div class="hero-scrim" aria-hidden="true"></div>
+            <div class="hero-content">
 
-        <!-- Left: 3-Col × 9-Row Interlocking Collage Grid (replace href="#" with real SSO URLs) -->
-        <div class="collage-grid" id="appsGrid">
-
-          <!-- 1. People One (Cols 1-2, Row 1) -->
-          <a href="#" id="tile-people-one" class="tile tile-wide t-people" data-category="hr">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">HR &amp; Culture</span>
-              <h2 class="tile-headline">People One</h2>
-              <p class="tile-meta">People One HRMS Solution for Hiring to Retirement.</p>
-              <span class="tile-cta">Open App <span>→</span></span>
+              
+              <h1 class="hero-title" id="heroTitle">Banner One</h1>
+              <div class="hero-meta-line">
+                <span class="match-badge" id="heroMatch">Core App</span>
+                <span id="heroMeta">Hiring to Retirement</span>
+               
+              </div>
+              <div class="hero-tags" id="heroTags">HRMS &bull; Payroll &bull; Employee Lifecycle</div>
+              <p class="hero-desc" id="heroDesc">People One HRMS Solution for Hiring to Retirement.</p>
+              
             </div>
-            <div class="tile-art" aria-hidden="true">
-              <span class="deco-disc" style="width:108px;height:108px;right:12px;top:16px;"></span>
-              <svg class="tile-svg" style="max-width:170px;" viewBox="0 0 170 130" fill="none">
-                <rect x="18" y="20" width="128" height="90" rx="12" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
-                <circle cx="62" cy="54" r="14" fill="#007078"/>
-                <path d="M40 94c0-13 10-22 22-22s22 9 22 22" fill="#007078"/>
-                <circle cx="106" cy="50" r="11" fill="#6DB7B7"/>
-                <path d="M88 86c0-10 8-17 18-17s18 7 18 17" fill="#6DB7B7"/>
-                <circle cx="128" cy="30" r="9" fill="#FFC600"/>
-              </svg>
+            <div class="hero-dots" role="tablist" aria-label="Featured slides">
+              <button type="button" class="hero-dot active" data-slide="0" aria-label="Show People One"></button>
+              <button type="button" class="hero-dot" data-slide="1" aria-label="Show ESG Portal"></button>
+              <button type="button" class="hero-dot" data-slide="2" aria-label="Show Travel Management System"></button>
             </div>
-          </a>
-
-          <!-- 2. Travel Management System (Col 3, Rows 1-2) -->
-          <a href="#" id="tile-travel" class="tile tile-tall t-travel" data-category="finance">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">Finance &amp; Travel</span>
-              <h2 class="tile-headline">Travel Management System</h2>
-              <p class="tile-meta">Travel tickets and expenses are managed using travel management.</p>
-              <span class="tile-cta">Open App <span>→</span></span>
-            </div>
-            <div class="tile-art" aria-hidden="true">
-              <span class="deco-disc deco-disc-teal" style="width:118px;height:118px;left:18px;bottom:34px;"></span>
-              <svg class="tile-svg" style="max-width:210px;" viewBox="0 0 210 185" fill="none">
-                <line x1="16" y1="162" x2="194" y2="162" stroke="#004E54" stroke-width="2" stroke-linecap="round"/>
-                <rect x="66" y="76" width="84" height="86" rx="8" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
-                <path d="M90 76V60c0-5 4-9 9-9h18c5 0 9 4 9 9v16" stroke="#004E54" stroke-width="2.5"/>
-                <rect x="86" y="76" width="8" height="86" fill="#007078"/>
-                <rect x="122" y="76" width="8" height="86" fill="#007078"/>
-                <path d="M138 30l44-14-14 44-10-18-20-12z" fill="#004E54"/>
-                <rect x="24" y="106" width="58" height="38" rx="5" fill="#007078" transform="rotate(-10 24 106)"/>
-                <line x1="34" y1="120" x2="68" y2="114" stroke="#FFC600" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- 3. Suraksha (Col 1, Rows 2-3) -->
-          <a href="#" id="tile-suraksha" class="tile tile-tall t-suraksha" data-category="ops">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">Ops, ESG &amp; Safety</span>
-              <h2 class="tile-headline">Suraksha</h2>
-              <p class="tile-meta">Your Safety Matters — workplace safety reporting and EHS readiness.</p>
-              <span class="tile-cta">Open App <span>→</span></span>
-            </div>
-            <div class="tile-art" aria-hidden="true">
-              <span class="deco-disc" style="width:122px;height:122px;left:18px;bottom:34px;"></span>
-              <svg class="tile-svg" style="max-width:190px;" viewBox="0 0 190 190" fill="none">
-                <path d="M95 16L158 42v52c0 40-26 67-63 80-37-13-63-40-63-80V42L95 16z" fill="#007078" stroke="#004E54" stroke-width="2.5"/>
-                <path d="M95 34L142 54v40c0 30-19 52-47 63-28-11-47-33-47-63V54L95 34z" fill="#FFFFFF"/>
-                <path d="M74 96l14 14 29-31" stroke="#007078" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- 4. User Helpdesk (Col 2, Row 2) -->
-          <a href="#" id="tile-helpdesk" class="tile tile-compact t-helpdesk" data-category="it">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-              </svg>
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">IT &amp; Helpdesk</span>
-              <h2 class="tile-headline">User Helpdesk</h2>
-              <p class="tile-meta">User Helpdesk support portal for tickets and resolution tracking.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <!-- 5. IT Indent (Cols 2-3, Row 3) -->
-          <a href="#" id="tile-it-indent" class="tile tile-wide t-it" data-category="it">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">IT &amp; Helpdesk</span>
-              <h2 class="tile-headline">IT Indent</h2>
-              <p class="tile-meta">System for raising indent for IT assets requirement.</p>
-              <span class="tile-cta">Open App <span>→</span></span>
-            </div>
-            <div class="tile-art" aria-hidden="true">
-              <svg class="tile-svg" style="max-width:190px;" viewBox="0 0 190 132" fill="none">
-                <rect x="20" y="16" width="144" height="88" rx="8" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
-                <rect x="32" y="28" width="120" height="64" rx="4" fill="#007078"/>
-                <rect x="44" y="42" width="46" height="6" rx="3" fill="#FFC600"/>
-                <rect x="44" y="56" width="72" height="5" rx="2.5" fill="#C7E2E1"/>
-                <circle cx="130" cy="64" r="14" fill="#FFC600"/>
-                <path d="M124 64l4 4 8-9" stroke="#004E54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M4 106h176l-10 12H14L4 106z" fill="#004E54"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- 6. ESG Portal (Cols 1-2, Row 4) -->
-          <a href="#" id="tile-esg" class="tile tile-wide t-esg" data-category="ops">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">Ops, ESG &amp; Safety</span>
-              <h2 class="tile-headline">ESG Portal</h2>
-              <p class="tile-meta">ESG portal helps manage and report sustainability and governance efforts effectively.</p>
-              <span class="tile-cta">Open App <span>→</span></span>
-            </div>
-            <div class="tile-art" aria-hidden="true">
-              <span class="deco-disc deco-disc-teal" style="width:110px;height:110px;right:16px;top:14px;"></span>
-              <svg class="tile-svg" style="max-width:170px;" viewBox="0 0 170 130" fill="none">
-                <circle cx="85" cy="66" r="46" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
-                <path d="M56 78c6-24 30-38 56-34-4 28-24 46-48 44" fill="#007078"/>
-                <path d="M58 84c14-14 32-24 46-32" stroke="#FFC600" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="122" cy="30" r="10" fill="#FFC600"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- 7. Suz Sehat (Col 3, Rows 4-5) -->
-          <a href="#" id="tile-sehat" class="tile tile-tall t-sehat" data-category="hr">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">HR &amp; Culture</span>
-              <h2 class="tile-headline">Suz Sehat</h2>
-              <p class="tile-meta">Powering a Greener Tomorrow with Health and Happiness.</p>
-              <span class="tile-cta">Open App <span>→</span></span>
-            </div>
-            <div class="tile-art" aria-hidden="true">
-              <span class="deco-disc deco-disc-teal" style="width:118px;height:118px;right:20px;bottom:34px;"></span>
-              <svg class="tile-svg" style="max-width:190px;" viewBox="0 0 190 170" fill="none">
-                <circle cx="95" cy="84" r="56" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
-                <path d="M95 114S60 92 60 69c0-11 9-20 19-20 7 0 13 4 16 10 3-6 9-10 16-10 10 0 19 9 19 20 0 23-35 45-35 45z" fill="#007078"/>
-                <path d="M70 80h12l6-12 8 24 6-12h16" stroke="#FFC600" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- 8. Spectrum (Col 1, Row 5) -->
-          <a href="#" id="tile-spectrum" class="tile tile-compact t-spectrum" data-category="hr">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">HR &amp; Culture</span>
-              <h2 class="tile-headline">Spectrum</h2>
-              <p class="tile-meta">Diversity, Equity, Inclusion &amp; Belonging at Workplace.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <!-- 9. Donation Drive (Col 2, Row 5) -->
-          <a href="#" id="tile-donation" class="tile tile-compact t-donation" data-category="hr">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">HR &amp; Culture</span>
-              <h2 class="tile-headline">Donation Drive</h2>
-              <p class="tile-meta">Employee donation facility.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <!-- 10. Suzlon Fact & Statistics (Col 1, Rows 6-7) -->
-          <a href="#" id="tile-facts" class="tile tile-tall t-facts" data-category="ops">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">Ops, ESG &amp; Safety</span>
-              <h2 class="tile-headline">Suzlon Fact &amp; Statistics</h2>
-              <p class="tile-meta">Organizational information updates.</p>
-              <span class="tile-cta">Open App <span>→</span></span>
-            </div>
-            <div class="tile-art" aria-hidden="true">
-              <span class="deco-disc" style="width:116px;height:116px;right:18px;bottom:34px;"></span>
-              <svg class="tile-svg" style="max-width:190px;" viewBox="0 0 190 180" fill="none">
-                <rect x="26" y="122" width="24" height="44" rx="4" fill="#FFFFFF" stroke="#004E54" stroke-width="2"/>
-                <rect x="60" y="92" width="24" height="74" rx="4" fill="#6DB7B7" stroke="#004E54" stroke-width="2"/>
-                <rect x="94" y="64" width="24" height="102" rx="4" fill="#007078" stroke="#004E54" stroke-width="2"/>
-                <rect x="128" y="34" width="24" height="132" rx="4" fill="#FFC600" stroke="#004E54" stroke-width="2"/>
-                <line x1="16" y1="166" x2="174" y2="166" stroke="#004E54" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- 11. Expenses Reimbursement (Cols 2-3, Row 6) -->
-          <a href="#" id="tile-expenses" class="tile tile-wide t-expenses" data-category="finance">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">Finance &amp; Travel</span>
-              <h2 class="tile-headline">Expenses Reimbursement</h2>
-              <p class="tile-meta">Employee can reimburse expenses (Mobile or Conveyance and/or Other).</p>
-              <span class="tile-cta">Open App <span>→</span></span>
-            </div>
-            <div class="tile-art" aria-hidden="true">
-              <span class="deco-disc" style="width:98px;height:98px;right:10px;top:24px;"></span>
-              <svg class="tile-svg" style="max-width:180px;" viewBox="0 0 180 130" fill="none">
-                <rect x="26" y="18" width="106" height="96" rx="8" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
-                <rect x="44" y="38" width="52" height="7" rx="3.5" fill="#007078"/>
-                <rect x="44" y="56" width="70" height="5" rx="2.5" fill="#C7E2E1"/>
-                <rect x="44" y="70" width="58" height="5" rx="2.5" fill="#C7E2E1"/>
-                <circle cx="128" cy="84" r="24" fill="#004E54"/>
-                <text x="128" y="92" text-anchor="middle" font-family="Monda, sans-serif" font-size="24" font-weight="700" fill="#FFC600">₹</text>
-              </svg>
-            </div>
-          </a>
-
-          <!-- 12. Car Booking (Col 2, Row 7) -->
-          <a href="#" id="tile-car" class="tile tile-compact t-car" data-category="finance">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
-                <circle cx="6.5" cy="16.5" r="2.5"></circle>
-                <circle cx="16.5" cy="16.5" r="2.5"></circle>
-              </svg>
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">Finance &amp; Travel</span>
-              <h2 class="tile-headline">Car Booking</h2>
-              <p class="tile-meta">Car booking for traveler.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <!-- 13. Foreign Payment (Col 3, Row 7) -->
-          <a href="#" id="tile-foreign" class="tile tile-compact t-foreign" data-category="finance">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">Finance &amp; Travel</span>
-              <h2 class="tile-headline">Foreign Payment</h2>
-              <p class="tile-meta">To manage foreign payment.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <!-- 14. CQM-DMS (Cols 1-2, Row 8) -->
-          <a href="#" id="tile-cqm" class="tile tile-wide t-cqm" data-category="ops">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-copy">
-              <span class="tile-tag">Ops, ESG &amp; Safety</span>
-              <h2 class="tile-headline">CQM-DMS</h2>
-              <p class="tile-meta">DMS for QMS Management Systems documents across Suzlon.</p>
-              <span class="tile-cta">Open App <span>→</span></span>
-            </div>
-            <div class="tile-art" aria-hidden="true">
-              <svg class="tile-svg" style="max-width:170px;" viewBox="0 0 170 130" fill="none">
-                <rect x="44" y="16" width="90" height="96" rx="8" fill="#C7E2E1" stroke="#004E54" stroke-width="2" transform="rotate(-6 44 16)"/>
-                <rect x="38" y="28" width="96" height="88" rx="8" fill="#FFFFFF" stroke="#004E54" stroke-width="2.5"/>
-                <rect x="54" y="46" width="44" height="7" rx="3.5" fill="#007078"/>
-                <rect x="54" y="64" width="64" height="5" rx="2.5" fill="#C7E2E1"/>
-                <rect x="54" y="78" width="52" height="5" rx="2.5" fill="#C7E2E1"/>
-                <rect x="54" y="92" width="38" height="10" rx="3" fill="#FFC600"/>
-              </svg>
-            </div>
-          </a>
-
-          <!-- 15. NCR Portal (Col 3, Row 8) -->
-          <a href="#" id="tile-ncr" class="tile tile-compact t-ncr" data-category="ops">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">Ops, ESG &amp; Safety</span>
-              <h2 class="tile-headline">NCR Portal</h2>
-              <p class="tile-meta">Used for reporting defect-related information to the top level management.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <!-- 16. Stationery (Col 1, Row 9) -->
-          <a href="#" id="tile-stationery" class="tile tile-compact t-stationery" data-category="finance">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-              </svg>
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">Finance &amp; Travel</span>
-              <h2 class="tile-headline">Stationery</h2>
-              <p class="tile-meta">Facility to request for pens, books, etc.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <!-- 17. Ship It (Col 2, Row 9) -->
-          <a href="#" id="tile-ship" class="tile tile-compact t-ship" data-category="ops">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
-                <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path>
-                <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path>
-                <path d="M12 10v4"></path>
-                <path d="M12 2v3"></path>
-              </svg>
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">Ops, ESG &amp; Safety</span>
-              <h2 class="tile-headline">Ship It</h2>
-              <p class="tile-meta">Tracking the ship transportation related records of importing materials.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <!-- 18. EY-GTA (Col 3, Row 9) -->
-          <a href="#" id="tile-gta" class="tile tile-compact t-gta" data-category="ops">
-            <span class="tile-corner" aria-hidden="true">↗</span>
-            <div class="tile-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-              </svg>
-            </div>
-            <div class="tile-copy" style="padding-right:0;">
-              <span class="tile-tag">Ops, ESG &amp; Safety</span>
-              <h2 class="tile-headline">EY-GTA</h2>
-              <p class="tile-meta">EY Global Trade Automation (GTA) enables to plan, track, integrate and comply.</p>
-            </div>
-            <span class="tile-cta">Open App <span>→</span></span>
-          </a>
-
-          <div class="empty-state" id="emptyState">
-            No applications matched your search. Try another term or click <strong>All (18)</strong>.
-          </div>
-
+          </article>
         </div>
 
-        <!-- Right Sidebar: CEO Connect, CHRO Connect & Quick Links -->
-        <aside class="portal-sidebar" aria-label="Leadership Connect and Quick Links">
-
-          <a href="index.html#ceo-connect" class="side-card side-leader">
-            <div class="avatar-ring">
-              <span class="avatar-fallback" aria-hidden="true">CEO</span>
-              <img src="images/Ajay-Kapur.png" alt="CEO Connect" onerror="this.style.display='none'" />
+<!-- Spotlight Right Card 1: CEO Connect -->
+        <div class="spotlight-wrap">
+          <a href="index.html#ceo-connect" class="cut-card spotlight-card" aria-label="Open CEO Connect">
+            <img class="card-bg-img" src="images/Ajay-Kapur.png" alt="CEO Connect" style="object-position: top center;" onerror="this.style.display='none'" />
+            <div class="portrait-scrim" aria-hidden="true"></div>
+            <div class="tile-logo">
+              <span class="tile-logo-fallback">CEO</span>
             </div>
-            <h2 class="leader-title">CEO Connect</h2>
-            <span class="leader-action">Connect with CEO →</span>
-          </a>
+            <div class="card-body">
 
-          <a href="#chro-connect" class="side-card side-leader">
-            <div class="avatar-ring">
-              <span class="avatar-fallback" aria-hidden="true">CHRO</span>
-              <img src="images/CHRO.png" alt="CHRO Connect" onerror="this.style.display='none'" />
+              <h2 class="card-title">CEO Connect</h2>
+              <span class="card-tags">Ajay Kapur &bull; CEO</span>
+              <span class="card-cta">Connect with CEO &rarr;</span>
             </div>
-            <h2 class="leader-title">CHRO Connect</h2>
-            <span class="leader-action">Connect with CHRO →</span>
           </a>
+        </div>
 
-          <div class="side-card quick-links-card">
-            <h2>Quick Links</h2>
-            <ul class="quick-list">
-              <li><a href="#"><span>POA/AL</span><span>↗</span></a></li>
-              <li><a href="#tile-spectrum" data-highlight="tile-spectrum"><span>Spectrum</span><span>→</span></a></li>
-              <li><a href="#tile-donation" data-highlight="tile-donation"><span>Donation Drive</span><span>→</span></a></li>
-              <li><a href="#tile-sehat" data-highlight="tile-sehat"><span>Suz Sehat</span><span>→</span></a></li>
-              <li><a href="#tile-helpdesk" data-highlight="tile-helpdesk"><span>User Helpdesk</span><span>→</span></a></li>
-              <li><a href="#tile-travel" data-highlight="tile-travel"><span>Travel Management System</span><span>→</span></a></li>
-              <li><a href="#"><span>Digital Signature</span><span>↗</span></a></li>
-              <li><a href="#tile-it-indent" data-highlight="tile-it-indent"><span>IT Indent</span><span>→</span></a></li>
-            </ul>
+        <!-- Spotlight Right Card 2: CHRO Connect -->
+        <div class="spotlight-wrap">
+          <a href="#chro-connect" class="cut-card spotlight-card alt-amber" aria-label="Open CHRO Connect">
+            <img class="card-bg-img" src="images/chro.png" alt="CHRO Connect" style="object-position: top center;" onerror="this.style.display='none'" />
+            <div class="portrait-scrim" aria-hidden="true"></div>
+            <div class="tile-logo">
+              <span class="tile-logo-fallback">CHRO</span>
+            </div>
+            <div class="card-body">
+
+              <h2 class="card-title">CHRO Connect</h2>
+              <span class="card-tags">Anjali Byce &bull; CHRO</span>
+              <span class="card-cta">Connect with CHRO &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Filter Status Bar (visible only while searching/filtering) -->
+      <div class="filter-status-bar" id="filterStatusBar">
+        <span id="filterStatusText">Showing matching apps</span>
+        <button type="button" class="filter-pill" id="clearFilterBtn">Clear Filter</button>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        No applications matched your search. Try another term or click <strong>All (18)</strong>.
+      </div>
+
+      <!-- Lower Netflix Rows: All 18 Unique Self-Service Apps (3 × 6 Portrait Rows) -->
+      <div class="shelves-wrap" id="shelvesWrap">
+
+        <!-- Shelf 1: Core & Everyday Apps (6) -->
+        <section class="shelf-section" aria-label="Core and Everyday Apps">
+          <div class="shelf-head">
+            <h2 class="shelf-title">Core &amp; Everyday Apps <span class="chevron" aria-hidden="true">&#8250;</span></h2>
+            <span class="shelf-count">6 Apps</span>
           </div>
+          <div class="poster-row">
 
-        </aside>
+            <div class="tile-wrap" data-category="hr">
+              <a href="#" id="tile-people-one" class="cut-card poster-card tone-deep" data-title="People One" data-cat-label="HR &amp; Culture" data-status="Core App" data-tags="HRMS &bull; Hiring &bull; Retirement" data-desc="People One HRMS Solution for Hiring to Retirement." data-bg="images/peopleone.jpg" data-logo="images/logos/peopleone.png">
+                <img class="card-bg-img" src="images/peopleone.jpg" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>PO</span>
+                  <img src="images/logos/peopleone.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
+                  <h3 class="card-title">People One</h3>
+                  <span class="card-match">Core App</span>
+                  <p class="card-desc">People One HRMS Solution for Hiring to Retirement.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-people-one" aria-label="More info about People One">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="finance">
+              <a href="#" id="tile-travel" class="cut-card poster-card tone-amber" data-title="Travel Management System" data-cat-label="Finance &amp; Travel" data-status="98% Active" data-tags="Tickets &bull; Travel Expenses" data-desc="Travel tickets and expenses are managed using travel management." data-bg="images/tmanagement.jpg" data-logo="images/logos/travel.png">
+                <img class="card-bg-img" src="images/tmanagement.jpg" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>TMS</span>
+                  <img src="images/logos/travel.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
+                  <h3 class="card-title">Travel Management System</h3>
+                  <span class="card-match">Travel Desk</span>
+                  <p class="card-desc">Travel tickets and expenses are managed using travel management.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-travel" aria-label="More info about Travel Management System">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="ops">
+              <a href="#" id="tile-suraksha" class="cut-card poster-card tone-green" data-title="Suraksha" data-cat-label="Ops, ESG &amp; Safety" data-status="Safety First" data-tags="EHS &bull; Workplace Safety" data-desc="Your Safety Matters — workplace safety reporting and EHS readiness." data-bg="images/suraksha.jpg" data-logo="images/logos/suraksha.png">
+                <img class="card-bg-img" src="images/suraksha.jpg" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>SRK</span>
+                  <img src="images/logos/suraksha.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; Safety</span></div>
+                  <h3 class="card-title">Suraksha</h3>
+                  <span class="card-match">Safety First</span>
+                  <p class="card-desc">Your Safety Matters — workplace safety reporting and EHS readiness.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-suraksha" aria-label="More info about Suraksha">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="it">
+              <a href="#" id="tile-helpdesk" class="cut-card poster-card tone-cyan" data-title="User Helpdesk" data-cat-label="IT &amp; Helpdesk" data-status="24/7 Support" data-tags="Tickets &bull; Resolution" data-desc="User Helpdesk support portal for tickets and resolution tracking." data-bg="images/userhelpdesk.png" data-logo="images/logos/helpdesk.png">
+                <img class="card-bg-img" src="images/userhelpdesk.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>HD</span>
+                  <img src="images/logos/helpdesk.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>IT &amp; Helpdesk</span></div>
+                  <h3 class="card-title">User Helpdesk</h3>
+                  <span class="card-match">Support Desk</span>
+                  <p class="card-desc">User Helpdesk support portal for tickets and resolution tracking.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-helpdesk" aria-label="More info about User Helpdesk">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="it">
+              <a href="#" id="tile-it-indent" class="cut-card poster-card tone-teal" data-title="IT Indent" data-cat-label="IT &amp; Helpdesk" data-status="IT Assets" data-tags="Hardware &bull; Requests" data-desc="System for raising indent for IT assets requirement." data-bg="images/itindent.png" data-logo="images/logos/it-indent.png">
+                <img class="card-bg-img" src="images/itindent.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>IT</span>
+                  <img src="images/logos/it-indent.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>IT &amp; Helpdesk</span></div>
+                  <h3 class="card-title">IT Indent</h3>
+                  <span class="card-match">IT Assets</span>
+                  <p class="card-desc">System for raising indent for IT assets requirement.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-it-indent" aria-label="More info about IT Indent">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="hr">
+              <a href="#" id="tile-sehat" class="cut-card poster-card tone-slate" data-title="Suz Sehat" data-cat-label="HR &amp; Culture" data-status="Wellbeing" data-tags="Health &bull; Happiness" data-desc="Powering a Greener Tomorrow with Health and Happiness." data-bg="images/suzsehat.jpg" data-logo="images/logos/suzsehat.png">
+                <img class="card-bg-img" src="images/suzsehat.jpg" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>SZ</span>
+                  <img src="images/logos/suzsehat.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
+                  <h3 class="card-title">Suz Sehat</h3>
+                  <span class="card-match">Wellbeing</span>
+                  <p class="card-desc">Powering a Greener Tomorrow with Health and Happiness.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-sehat" aria-label="More info about Suz Sehat">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Shelf 2: Sustainability, Culture & Quality (6) -->
+        <section class="shelf-section" aria-label="Sustainability, Culture and Quality">
+          <div class="shelf-head">
+            <h2 class="shelf-title">Sustainability, Culture &amp; Quality <span class="chevron" aria-hidden="true">&#8250;</span></h2>
+            <span class="shelf-count">6 Apps</span>
+          </div>
+          <div class="poster-row">
+
+            <div class="tile-wrap" data-category="ops">
+              <a href="#" id="tile-esg" class="cut-card poster-card tone-green" data-title="ESG Portal" data-cat-label="Ops, ESG &amp; Safety" data-status="Featured" data-tags="Sustainability &bull; Governance" data-desc="ESG portal helps manage and report sustainability and governance efforts effectively." data-bg="images/tiles/esg.png" data-logo="images/logos/esg.png">
+                <img class="card-bg-img" src="images/tiles/esg.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>ESG</span>
+                  <img src="images/logos/esg.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; ESG</span></div>
+                  <h3 class="card-title">ESG Portal</h3>
+                  <span class="card-match">Sustainability</span>
+                  <p class="card-desc">ESG portal helps manage and report sustainability and governance efforts effectively.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-esg" aria-label="More info about ESG Portal">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="hr">
+              <a href="#" id="tile-spectrum" class="cut-card poster-card tone-deep" data-title="Spectrum" data-cat-label="HR &amp; Culture" data-status="DE&amp;I Hub" data-tags="Diversity &bull; Equity &bull; Belonging" data-desc="Diversity, Equity, Inclusion & Belonging at Workplace." data-bg="images/tiles/spectrum.png" data-logo="images/logos/spectrum.png">
+                <img class="card-bg-img" src="images/tiles/spectrum.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>SP</span>
+                  <img src="images/logos/spectrum.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
+                  <h3 class="card-title">Spectrum</h3>
+                  <span class="card-match">DE&amp;I Hub</span>
+                  <p class="card-desc">Diversity, Equity, Inclusion &amp; Belonging at Workplace.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-spectrum" aria-label="More info about Spectrum">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="hr">
+              <a href="#" id="tile-donation" class="cut-card poster-card tone-amber" data-title="Donation Drive" data-cat-label="HR &amp; Culture" data-status="Community" data-tags="Giving &bull; Impact" data-desc="Employee donation facility." data-bg="images/tiles/donation.png" data-logo="images/logos/donation.png">
+                <img class="card-bg-img" src="images/tiles/donation.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>DD</span>
+                  <img src="images/logos/donation.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
+                  <h3 class="card-title">Donation Drive</h3>
+                  <span class="card-match">Community</span>
+                  <p class="card-desc">Employee donation facility.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-donation" aria-label="More info about Donation Drive">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="ops">
+              <a href="#" id="tile-facts" class="cut-card poster-card tone-teal" data-title="Suzlon Fact &amp; Statistics" data-cat-label="Ops, ESG &amp; Safety" data-status="Live Updates" data-tags="Org KPIs &bull; Insights" data-desc="Organizational information updates." data-bg="images/tiles/facts.png" data-logo="images/logos/facts.png">
+                <img class="card-bg-img" src="images/tiles/facts.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>KPI</span>
+                  <img src="images/logos/facts.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; ESG</span></div>
+                  <h3 class="card-title">Suzlon Fact &amp; Statistics</h3>
+                  <span class="card-match">Org Updates</span>
+                  <p class="card-desc">Organizational information updates.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-facts" aria-label="More info about Suzlon Fact and Statistics">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="ops">
+              <a href="#" id="tile-cqm" class="cut-card poster-card tone-cyan" data-title="CQM-DMS" data-cat-label="Ops, ESG &amp; Safety" data-status="QMS Vault" data-tags="Quality &bull; Documents" data-desc="DMS for QMS Management Systems documents across Suzlon." data-bg="images/tiles/cqm-dms.png" data-logo="images/logos/cqm-dms.png">
+                <img class="card-bg-img" src="images/tiles/cqm-dms.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>DMS</span>
+                  <img src="images/logos/cqm-dms.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Quality</span></div>
+                  <h3 class="card-title">CQM-DMS</h3>
+                  <span class="card-match">QMS Vault</span>
+                  <p class="card-desc">DMS for QMS Management Systems documents across Suzlon.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-cqm" aria-label="More info about CQM-DMS">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="ops">
+              <a href="#" id="tile-ncr" class="cut-card poster-card tone-slate" data-title="NCR Portal" data-cat-label="Ops, ESG &amp; Safety" data-status="Reporting" data-tags="Quality &bull; Defect Escalation" data-desc="Used for reporting defect-related information to the top level management." data-bg="images/tiles/ncr.png" data-logo="images/logos/ncr.png">
+                <img class="card-bg-img" src="images/tiles/ncr.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>NCR</span>
+                  <img src="images/logos/ncr.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Quality</span></div>
+                  <h3 class="card-title">NCR Portal</h3>
+                  <span class="card-match">Reporting</span>
+                  <p class="card-desc">Used for reporting defect-related information to the top level management.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-ncr" aria-label="More info about NCR Portal">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Shelf 3: Finance, Travel & Global Trade (6) -->
+        <section class="shelf-section" aria-label="Finance, Travel and Global Trade">
+          <div class="shelf-head">
+            <h2 class="shelf-title">Finance, Travel &amp; Global Trade <span class="chevron" aria-hidden="true">&#8250;</span></h2>
+            <span class="shelf-count">6 Apps</span>
+          </div>
+          <div class="poster-row">
+
+            <div class="tile-wrap" data-category="finance">
+              <a href="#" id="tile-car" class="cut-card poster-card tone-teal" data-title="Car Booking" data-cat-label="Finance &amp; Travel" data-status="Mobility" data-tags="Fleet &bull; Business Travel" data-desc="Car booking for traveler." data-bg="images/tiles/car.png" data-logo="images/logos/car.png">
+                <img class="card-bg-img" src="images/tiles/car.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>CAR</span>
+                  <img src="images/logos/car.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
+                  <h3 class="card-title">Car Booking</h3>
+                  <span class="card-match">Mobility</span>
+                  <p class="card-desc">Car booking for traveler.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-car" aria-label="More info about Car Booking">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="finance">
+              <a href="#" id="tile-expenses" class="cut-card poster-card tone-amber" data-title="Expenses Reimbursement" data-cat-label="Finance &amp; Travel" data-status="Claims" data-tags="Mobile &bull; Conveyance" data-desc="Employee can reimburse expenses (Mobile or Conveyance and/or Other)." data-bg="images/tiles/expenses.png" data-logo="images/logos/expenses.png">
+                <img class="card-bg-img" src="images/tiles/expenses.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>EXP</span>
+                  <img src="images/logos/expenses.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
+                  <h3 class="card-title">Expenses Reimbursement</h3>
+                  <span class="card-match">Claims</span>
+                  <p class="card-desc">Employee can reimburse expenses (Mobile or Conveyance and/or Other).</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-expenses" aria-label="More info about Expenses Reimbursement">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="finance">
+              <a href="#" id="tile-foreign" class="cut-card poster-card tone-deep" data-title="Foreign Payment" data-cat-label="Finance &amp; Travel" data-status="FX Ops" data-tags="Cross-Border &bull; Treasury" data-desc="To manage foreign payment." data-bg="images/tiles/foreign.png" data-logo="images/logos/foreign.png">
+                <img class="card-bg-img" src="images/tiles/foreign.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>FX</span>
+                  <img src="images/logos/foreign.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
+                  <h3 class="card-title">Foreign Payment</h3>
+                  <span class="card-match">FX Desk</span>
+                  <p class="card-desc">To manage foreign payment.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-foreign" aria-label="More info about Foreign Payment">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="finance">
+              <a href="#" id="tile-stationery" class="cut-card poster-card tone-slate" data-title="Stationery" data-cat-label="Finance &amp; Travel" data-status="Supplies" data-tags="Office &bull; Requests" data-desc="Facility to request for pens, books, etc." data-bg="images/tiles/stationery.png" data-logo="images/logos/stationery.png">
+                <img class="card-bg-img" src="images/tiles/stationery.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>STN</span>
+                  <img src="images/logos/stationery.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Admin</span></div>
+                  <h3 class="card-title">Stationery</h3>
+                  <span class="card-match">Supplies</span>
+                  <p class="card-desc">Facility to request for pens, books, etc.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-stationery" aria-label="More info about Stationery">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="ops">
+              <a href="#" id="tile-ship" class="cut-card poster-card tone-cyan" data-title="Ship It" data-cat-label="Ops, ESG &amp; Safety" data-status="Logistics" data-tags="Imports &bull; Tracking" data-desc="Tracking the ship transportation related records of importing materials." data-bg="images/tiles/ship-it.png" data-logo="images/logos/ship-it.png">
+                <img class="card-bg-img" src="images/tiles/ship-it.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>SHP</span>
+                  <img src="images/logos/ship-it.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Logistics</span></div>
+                  <h3 class="card-title">Ship It</h3>
+                  <span class="card-match">Marine Ops</span>
+                  <p class="card-desc">Tracking the ship transportation related records of importing materials.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-ship" aria-label="More info about Ship It">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="tile-wrap" data-category="ops">
+              <a href="#" id="tile-gta" class="cut-card poster-card tone-green" data-title="EY-GTA" data-cat-label="Ops, ESG &amp; Safety" data-status="Compliance" data-tags="Global Trade &bull; Automation" data-desc="EY Global Trade Automation (GTA) enables to plan, track, integrate and comply." data-bg="images/tiles/ey-gta.png" data-logo="images/logos/ey-gta.png">
+                <img class="card-bg-img" src="images/tiles/ey-gta.png" alt="" onerror="this.style.display='none'" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="tile-logo">
+                  <span class="tile-logo-fallback" hidden>GTA</span>
+                  <img src="images/logos/ey-gta.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                </div>
+                <div class="card-body">
+                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Global Trade</span></div>
+                  <h3 class="card-title">EY-GTA</h3>
+                  <span class="card-match">Compliance</span>
+                  <p class="card-desc">EY Global Trade Automation (GTA) enables to plan, track, integrate and comply.</p>
+                  <div class="card-footer-row">
+                    <span class="card-cta">Open App →</span>
+                    <button type="button" class="info-icon-btn" data-open-modal="tile-gta" aria-label="More info about EY-GTA">i</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </section>
 
       </div>
+
+      <!-- Leadership Connect & Quick Links Row -->
+      <section aria-label="Leadership Connect and Quick Links">
+        <div class="shelf-head">
+          <h2 class="shelf-title">Leadership Connect &amp; Quick Links <span class="chevron" aria-hidden="true">&#8250;</span></h2>
+          <span class="shelf-count">Direct Access</span>
+        </div>
+
+        <div class="connect-rail">
+          <div class="tile-wrap">
+            <a href="index.html#ceo-connect" class="cut-card leader-card">
+              <img class="card-bg-img" src="images/Ajay-Kapur.png" alt="CEO Connect" onerror="this.style.display='none'" />
+              <div class="portrait-scrim" aria-hidden="true"></div>
+              <div class="card-body">
+                <span class="leader-role">Leadership</span>
+                <h3 class="leader-name">CEO Connect</h3>
+                <span class="card-cta">Connect with CEO →</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="tile-wrap">
+            <a href="#chro-connect" class="cut-card leader-card">
+              <img class="card-bg-img" src="images/CHRO.png" alt="CHRO Connect" onerror="this.style.display='none'" />
+              <div class="portrait-scrim" aria-hidden="true"></div>
+              <div class="card-body">
+                <span class="leader-role">People &amp; Culture</span>
+                <h3 class="leader-name">CHRO Connect</h3>
+                <span class="card-cta">Connect with CHRO →</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="cut-card quick-links-panel">
+            <h2>Quick Links</h2>
+            <ul class="quick-grid">
+              <li><a href="#">POA/AL</a></li>
+              <li><a href="#tile-spectrum" data-highlight="tile-spectrum">Spectrum</a></li>
+              <li><a href="#tile-donation" data-highlight="tile-donation">Donation Drive</a></li>
+              <li><a href="#tile-sehat" data-highlight="tile-sehat">Suz Sehat</a></li>
+              <li><a href="#tile-helpdesk" data-highlight="tile-helpdesk">User Helpdesk</a></li>
+              <li><a href="#tile-travel" data-highlight="tile-travel">Travel Management System</a></li>
+              <li><a href="#">Digital Signature</a></li>
+              <li><a href="#tile-it-indent" data-highlight="tile-it-indent">IT Indent</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <!-- Return Banner -->
       <div class="return-bar">
@@ -1383,25 +1773,155 @@
         </div>
         <a href="index.html" class="btn-back">← Back to Portal Home</a>
       </div>
-
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="wrap-full footer-inner">
-      <span class="footer-promise">GOOD ENERGIES THAT WORK</span>
-      <span>© 2026 Suzlon Energy Ltd. All Rights Reserved</span>
+      <span class="footer-brand">
+        <!-- Minimal flat unrotated Suzlon Sum mark (Ever Teal / Prime Yellow) -->
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="0" y="9" width="9" height="2" fill="#FFC600" />
+          <rect x="9" y="11" width="2" height="9" fill="#FFC600" />
+          <rect x="9" y="0" width="2" height="9" fill="#F8F4E1" />
+          <rect x="11" y="9" width="9" height="2" fill="#F8F4E1" />
+        </svg>
+        GOOD ENERGIES THAT WORK
+      </span>
+      <span>&copy; 2026 Suzlon Energy Ltd. All Rights Reserved</span>
     </div>
   </footer>
 
-  <script>
-    const searchInput = document.getElementById('appSearch');
-    const filterButtons = document.querySelectorAll('.filter-pill');
-    const grid = document.getElementById('appsGrid');
-    const tiles = Array.from(document.querySelectorAll('.tile'));
-    const emptyState = document.getElementById('emptyState');
+  <!-- App Info Modal (Netflix More Info style) -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-banner">
+        <img class="modal-bg" id="modalBg" src="" alt="" onerror="this.style.display='none'" />
+        <div class="portrait-scrim" aria-hidden="true"></div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+        <div class="tile-logo">
+          <img id="modalLogo" src="" alt="" onerror="this.style.display='none'" />
+        </div>
+        <h2 class="card-title" id="modalTitle" style="position:relative;z-index:3;margin-top:8px;">App Name</h2>
+      </div>
+      <div class="modal-body">
+        <div class="hero-meta-line">
+          <span class="match-badge" id="modalStatus">Active</span>
+          <span id="modalCategory">Category</span>
+          <span class="meta-chip">SES</span>
+          <span class="meta-chip">SSO</span>
+        </div>
+        <div class="hero-tags" id="modalTags"></div>
+        <p class="hero-desc" id="modalDesc" style="margin:4px 0 12px;"></p>
+        <div class="hero-actions">
+          <a href="#" id="modalOpenBtn" class="btn-play">&#9654; Launch App</a>
+          <button type="button" id="modalCloseSecondary" class="btn-info">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <script>
+    const heroSlides = [
+      {
+        id: 'tile-people-one',
+        category: 'HR & Culture',
+        title: 'People One',
+        match: 'Core App',
+        meta: 'Hiring to Retirement',
+        tags: 'HRMS \u2022 Payroll \u2022 Employee Lifecycle',
+        desc: 'People One HRMS Solution for Hiring to Retirement.',
+        bg: 'images/peopleone.jpg',
+        logo: 'images/logos/peopleone.png',
+        href: '#'
+      },
+      {
+        id: 'tile-esg',
+        category: 'Ops, ESG & Safety',
+        title: 'ESG Portal',
+        match: 'Featured',
+        meta: 'Sustainability & Governance',
+        tags: 'ESG Reporting \u2022 Compliance \u2022 Impact',
+        desc: 'ESG portal helps manage and report sustainability and governance efforts effectively.',
+        bg: 'images/tiles/esg.png',
+        logo: 'images/logos/esg.png',
+        href: '#'
+      },
+      {
+        id: 'tile-travel',
+        category: 'Finance & Travel',
+        title: 'Travel Management System',
+        match: '98% Active',
+        meta: 'Tickets & Expenses',
+        tags: 'Flights \u2022 Approvals \u2022 Claims',
+        desc: 'Travel tickets and expenses are managed using travel management.',
+        bg: 'images/tmanagement.jpg',
+        logo: 'images/logos/travel.png',
+        href: '#'
+      }
+    ];
+
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    const heroImg = document.getElementById('heroImg');
+    const heroLogo = document.getElementById('heroLogo');
+    const heroCategory = document.getElementById('heroCategory');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroMatch = document.getElementById('heroMatch');
+    const heroMeta = document.getElementById('heroMeta');
+    const heroTags = document.getElementById('heroTags');
+    const heroDesc = document.getElementById('heroDesc');
+    const heroOpenBtn = document.getElementById('heroOpenBtn');
+    const heroInfoBtn = document.getElementById('heroInfoBtn');
+    const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+    const heroCard = document.getElementById('heroCard');
+
+    function setHeroSlide(index) {
+      currentSlide = (index + heroSlides.length) % heroSlides.length;
+      const s = heroSlides[currentSlide];
+      heroImg.style.opacity = '0.78';
+      heroImg.src = s.bg;
+      heroLogo.style.display = 'block';
+      heroLogo.src = s.logo;
+      heroCategory.textContent = s.category;
+      heroTitle.textContent = s.title;
+      heroMatch.textContent = s.match;
+      heroMeta.textContent = s.meta;
+      heroTags.textContent = s.tags;
+      heroDesc.textContent = s.desc;
+      heroOpenBtn.href = s.href;
+      heroInfoBtn.dataset.openModal = s.id;
+      heroDots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    heroDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        setHeroSlide(Number(dot.dataset.slide));
+        restartSlider();
+      });
+    });
+
+    function restartSlider() {
+      if (slideTimer) clearInterval(slideTimer);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      slideTimer = setInterval(() => setHeroSlide(currentSlide + 1), 6500);
+    }
+
+    heroCard.addEventListener('mouseenter', () => { if (slideTimer) clearInterval(slideTimer); });
+    heroCard.addEventListener('mouseleave', restartSlider);
+    restartSlider();
+
+    /* ---------- Search & Category Filtering ---------- */
+    const searchInput = document.getElementById('appSearch');
+    const filterButtons = Array.from(document.querySelectorAll('.filter-pill[data-filter]'));
+    const clearFilterBtn = document.getElementById('clearFilterBtn');
+    const showcaseSection = document.getElementById('showcaseSection');
+    const shelvesWrap = document.getElementById('shelvesWrap');
+    const tileWraps = Array.from(document.querySelectorAll('#shelvesWrap .tile-wrap'));
+    const filterStatusBar = document.getElementById('filterStatusBar');
+    const filterStatusText = document.getElementById('filterStatusText');
+    const emptyState = document.getElementById('emptyState');
     let activeFilter = 'all';
 
     function updateTiles() {
@@ -1409,20 +1929,33 @@
       const isFiltered = activeFilter !== 'all' || query.length > 0;
       let visibleCount = 0;
 
-      grid.classList.toggle('is-filtered', isFiltered);
+      showcaseSection.style.display = isFiltered ? 'none' : 'grid';
+      shelvesWrap.classList.toggle('is-filtered', isFiltered);
 
-      tiles.forEach((tile) => {
-        const category = tile.dataset.category;
-        const text = tile.textContent.toLowerCase();
-        const matchesFilter = activeFilter === 'all' || category === activeFilter;
-        const matchesQuery = !query || text.includes(query);
+      tileWraps.forEach((wrap) => {
+        const matchesFilter = activeFilter === 'all' || wrap.dataset.category === activeFilter;
+        const matchesQuery = !query || wrap.textContent.toLowerCase().includes(query);
         const show = matchesFilter && matchesQuery;
-
-        tile.style.display = show ? 'flex' : 'none';
+        wrap.style.display = show ? 'block' : 'none';
         if (show) visibleCount += 1;
       });
 
+      filterStatusBar.classList.toggle('visible', isFiltered && visibleCount > 0);
+      if (isFiltered && visibleCount > 0) {
+        filterStatusText.textContent = `Showing ${visibleCount} matching ${visibleCount === 1 ? 'application' : 'applications'}`;
+      }
       emptyState.classList.toggle('visible', visibleCount === 0);
+    }
+
+    function resetFilters() {
+      activeFilter = 'all';
+      searchInput.value = '';
+      filterButtons.forEach((b) => {
+        const isAll = b.dataset.filter === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
+      });
+      updateTiles();
     }
 
     filterButtons.forEach((btn) => {
@@ -1438,27 +1971,67 @@
     });
 
     searchInput.addEventListener('input', updateTiles);
+    clearFilterBtn.addEventListener('click', resetFilters);
 
-    /* Quick Links: jump cleanly to matching tile and briefly highlight it */
+    /* ---------- Quick Links Smooth Scroll + Highlight ---------- */
     document.querySelectorAll('[data-highlight]').forEach((link) => {
       link.addEventListener('click', () => {
-        activeFilter = 'all';
-        searchInput.value = '';
-        filterButtons.forEach((b) => {
-          const isAll = b.dataset.filter === 'all';
-          b.classList.toggle('active', isAll);
-          b.setAttribute('aria-pressed', String(isAll));
-        });
-        updateTiles();
-
+        resetFilters();
         const target = document.getElementById(link.dataset.highlight);
         if (!target) return;
-        tiles.forEach((t) => t.classList.remove('is-highlighted'));
-        target.classList.add('is-highlighted');
-        setTimeout(() => target.classList.remove('is-highlighted'), 2200);
+        const wrap = target.closest('.tile-wrap');
+        tileWraps.forEach((w) => w.classList.remove('is-highlighted'));
+        if (wrap) {
+          wrap.classList.add('is-highlighted');
+          setTimeout(() => wrap.classList.remove('is-highlighted'), 2200);
+        }
       });
     });
-  </script>
 
+    /* ---------- App Details Modal ---------- */
+    const modal = document.getElementById('appModal');
+    const modalBg = document.getElementById('modalBg');
+    const modalLogo = document.getElementById('modalLogo');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalStatus = document.getElementById('modalStatus');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTags = document.getElementById('modalTags');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalOpenBtn = document.getElementById('modalOpenBtn');
+
+    function openModalFor(tileId) {
+      const card = document.getElementById(tileId);
+      if (!card) return;
+      modalBg.style.display = 'block';
+      modalBg.src = card.dataset.bg || '';
+      modalLogo.style.display = 'block';
+      modalLogo.src = card.dataset.logo || '';
+      modalTitle.textContent = card.dataset.title || '';
+      modalStatus.textContent = card.dataset.status || 'Active';
+      modalCategory.textContent = card.dataset.catLabel || '';
+      modalTags.textContent = card.dataset.tags || '';
+      modalDesc.textContent = card.dataset.desc || '';
+      modalOpenBtn.href = card.getAttribute('href') || '#';
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open-modal]');
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openModalFor(btn.dataset.openModal);
+      }
+    });
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalCloseSecondary').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  </script>
 </body>
 </html>
