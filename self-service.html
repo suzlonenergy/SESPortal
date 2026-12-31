@@ -358,14 +358,14 @@
       transform: scale(1.03);
     }
 
-    .hero-scrim {
+.hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
         linear-gradient(90deg, rgba(2, 20, 23, 0.96) 0%, rgba(2, 20, 23, 0.84) 38%, rgba(2, 20, 23, 0.34) 72%, rgba(2, 20, 23, 0.14) 100%),
-        linear-gradient(0deg, rgba(2, 20, 23, 0.94) 0%, rgba(2, 20, 23, 0.12) 48%, rgba(2, 20, 23, 0.30) 100%);
+        linear-gradient(0deg, rgba(2, 20, 23, 0.94) 0%, rgba(2, 20, 23, 0.12) 38%, rgba(2, 20, 23, 0.30) 100%);
     }
 
     .hero-content {
@@ -586,7 +586,7 @@
       opacity: 0.90;
     }
 
-    .portrait-scrim {
+.portrait-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
@@ -595,7 +595,8 @@
         180deg,
         rgba(2, 20, 23, 0.42) 0%,
         rgba(2, 20, 23, 0.14) 36%,
-        rgba(2, 20, 23, 0.86) 72%,
+        rgba(2, 20, 23, 0.14) 49%,
+        rgba(2, 20, 23, 0.86) 78%,
         rgba(2, 20, 23, 0.98) 100%
       );
     }
@@ -907,6 +908,46 @@
       opacity: 1;
     }
 
+    /* Dedicated lighter, shorter scrim for CEO & CHRO Connect cards */
+    .spotlight-card .portrait-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(2, 20, 23, 0.30) 0%,
+        rgba(2, 20, 23, 0) 18%,
+        rgba(2, 20, 23, 0) 59%,
+        rgba(2, 20, 23, 0.56) 74%,
+        rgba(2, 20, 23, 0.88) 84%,
+        rgba(2, 20, 23, 0.96) 100%
+      );
+    }
+
+    .leader-card .portrait-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(2, 20, 23, 0) 0%,
+        rgba(2, 20, 23, 0) 59%,
+        rgba(2, 20, 23, 0.56) 74%,
+        rgba(2, 20, 23, 0.88) 84%,
+        rgba(2, 20, 23, 0.96) 100%
+      );
+    }
+
+    /* Keep portraits crisp and text readable over bright collars */
+    .spotlight-card .card-bg-img,
+    .leader-card .card-bg-img {
+      object-position: top center;
+      opacity: 0.94;
+    }
+
+    .spotlight-card:hover .card-bg-img {
+      opacity: 1;
+    }
+
+    .spotlight-card .card-body,
+    .leader-card .card-body {
+      text-shadow: 0 1px 6px rgba(2, 20, 23, 0.65);
+    }
+
     .leader-role {
       font-size: 10px;
       font-weight: 700;
@@ -1188,7 +1229,7 @@
     <div class="wrap-full header-inner">
       <a class="brand-link" id="brandLink" href="index.html" aria-label="Suzlon SES Portal Home">
         <img
-          src="images/suzlon.png"
+          src="images/suzlon-white.png"
           alt="Suzlon"
           class="brand-logo"
           onerror="if(!this.dataset.triedPrimary){this.dataset.triedPrimary='1';this.src='images/suzlon.png';this.parentElement.classList.add('has-light-pad');}else{this.hidden=true;this.nextElementSibling.hidden=false;}"
@@ -1205,7 +1246,7 @@
         <a href="#logout" class="nav-link nav-logout">Logout</a>
       </nav>
 
-      <span class="user-chip">Aditya Karande</span>
+      <span class="user-chip">Aditya Nana Karande</span>
     </div>
   </header>
 
