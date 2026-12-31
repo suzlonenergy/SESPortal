@@ -85,6 +85,7 @@
     .wrap-full {
       width: 100%;
       padding-inline: var(--page-pad);
+		padding-top: 1rem;
     }
 
     /* ---------- Header (Borderless Frosted Humble Beige) ---------- */
@@ -544,7 +545,7 @@
 
     /* Spotlight Tall Portrait Cards (Top Right 2) */
     .spotlight-wrap {
-      filter: drop-shadow(0 12px 22px rgba(0, 38, 42, 0.20));
+      filter: drop-shadow(0 12px 28px rgba(0, 38, 42, 0.20));
       transition: transform 240ms ease, filter 240ms ease;
     }
 
@@ -1210,24 +1211,6 @@
 
   <main class="main-content">
     <div class="wrap-full">
-      <!-- Search & Category Filter Strip -->
-      <div class="toolbar">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="appSearch" class="search-input" placeholder="Search all 18 self-service apps..." aria-label="Search self-service apps" />
-        </div>
-
-        <div class="filter-row" role="group" aria-label="Filter applications by category">
-          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All (18)</button>
-          <button type="button" class="filter-pill" data-filter="hr" aria-pressed="false">HR &amp; Culture (4)</button>
-          <button type="button" class="filter-pill" data-filter="finance" aria-pressed="false">Finance &amp; Travel (5)</button>
-          <button type="button" class="filter-pill" data-filter="it" aria-pressed="false">IT &amp; Helpdesk (2)</button>
-          <button type="button" class="filter-pill" data-filter="ops" aria-pressed="false">Ops, ESG &amp; Safety (7)</button>
-        </div>
-      </div>
 
       <!-- Top Netflix-Style Spotlight Showcase (Hero Banner + 2 Tall Portrait Tiles) -->
       <section class="showcase-grid" id="showcaseSection" aria-label="Featured Self Service Applications">
