@@ -189,7 +189,7 @@
       color: #00393E;
       white-space: nowrap;
       padding: 7px 14px;
-      background: var(--teal-tint-20);
+/*      background: var(--teal-tint-20);*/
       clip-path: polygon(0 0, calc(100% - var(--cut-sm)) 0, 100% var(--cut-sm), 100% 100%, 0 100%);
     }
 
@@ -666,15 +666,32 @@
       line-height: 1.35;
     }
 
-    /* ---------- Lower Shelves (Netflix New & Popular Rows) ---------- */
+    /* ---------- Lower Shelves (5 Visible + Horizontal Scroll) & Vertical Quick Links ---------- */
+    .shelves-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(205px, 1fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 36px;
+    }
+
+    .shelves-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
     .shelf-section {
-      margin-bottom: 34px;
+      min-width: 0;
+      margin-bottom: 0;
     }
 
     .shelf-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
@@ -703,27 +720,114 @@
       color: var(--text-on-light-dim);
     }
 
-    /* 6-Column Equal-Weight Portrait Poster Row */
-    .poster-row {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 14px;
+    .shelf-viewport {
+      position: relative;
+      min-width: 0;
     }
 
-    /* Smoothly flatten all shelves into one tight 6-col grid while searching/filtering */
+    /* 5-Visible Compact Portrait Poster Row with Wider Gaps & Hidden Scrollbar */
+    .poster-row {
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 8px;
+      width: calc(100% + 16px);
+      padding: 10px 8px 18px;
+      margin: -10px -8px 0;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .poster-row.is-wheel-scrolling {
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+    }
+
+    .poster-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .poster-row > .tile-wrap {
+      flex: 0 0 calc((100% - 112px) / 5);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    /* Floating Right-Edge Scroll Indicator Arrow (signals hidden cards) */
+    .shelf-edge-next {
+      position: absolute;
+      top: calc(50% - 4px);
+      right: -12px;
+      z-index: 10;
+      width: 34px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--border-bright);
+      background: rgba(4, 34, 39, 0.90);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: var(--prime-yellow);
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+      filter: drop-shadow(0 6px 14px rgba(2, 20, 23, 0.34));
+      transform: translateY(-50%);
+      transition: opacity 200ms ease, transform 200ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .shelf-edge-next svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      animation: shelf-nudge-right 1.8s ease-in-out infinite;
+    }
+
+    .shelf-edge-next:hover:not(:disabled),
+    .shelf-edge-next:focus-visible:not(:disabled) {
+      background: var(--prime-yellow);
+      border-color: var(--prime-yellow);
+      color: #022024;
+      transform: translateY(-50%) scale(1.05);
+      outline: none;
+    }
+
+    .shelf-edge-next:hover:not(:disabled) svg {
+      animation: none;
+      transform: translateX(2px);
+    }
+
+    .shelf-edge-next:disabled {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-50%) translateX(6px);
+    }
+
+    @keyframes shelf-nudge-right {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(2.5px); }
+    }
+
+    /* Smoothly flatten all shelves into one 5-col grid while searching/filtering */
     .shelves-wrap.is-filtered {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 34px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 28px;
+      margin-bottom: 0;
     }
 
     .shelves-wrap.is-filtered .shelf-section,
+    .shelves-wrap.is-filtered .shelf-viewport,
     .shelves-wrap.is-filtered .poster-row {
       display: contents;
     }
 
-    .shelves-wrap.is-filtered .shelf-head {
+    .shelves-wrap.is-filtered .shelf-head,
+    .shelves-wrap.is-filtered .shelf-edge-next {
       display: none;
     }
 
@@ -760,14 +864,15 @@
     }
 
     .poster-card {
+      --cut-card: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 288px;
-      aspect-ratio: 3 / 4;
+      min-height: 222px;
+      aspect-ratio: 5 / 6;
       width: 100%;
       height: 100%;
-      padding: 16px 14px 16px;
+      padding: 13px 12px 13px;
       scroll-margin-top: 96px;
       background: linear-gradient(160deg, #005860 0%, #031E22 100%);
     }
@@ -805,23 +910,42 @@
     }
 
     .poster-card .tile-logo {
-      height: 34px;
-      max-width: 118px;
+      height: 28px;
+      max-width: 102px;
     }
 
     .poster-card .tile-logo img {
-      max-width: 118px;
+      max-width: 102px;
+    }
+
+    .poster-card .card-body {
+      gap: 4px;
+    }
+
+    .poster-card .series-eyebrow {
+      font-size: 9.5px;
+      gap: 6px;
+    }
+
+    .poster-card .brand-pip {
+      width: 15px;
+      height: 15px;
+      font-size: 9.5px;
     }
 
     .poster-card .card-title {
-      font-size: clamp(14.5px, 1.08vw, 17px);
+      font-size: clamp(13px, 0.96vw, 15.5px);
       line-height: 1.15;
+    }
+
+    .poster-card .card-match {
+      font-size: 11px;
     }
 
     .poster-card .card-desc {
       margin: 0;
-      font-size: 11.2px;
-      line-height: 1.35;
+      font-size: 10.5px;
+      line-height: 1.32;
       color: var(--text-muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -834,7 +958,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .card-cta {
@@ -844,6 +968,10 @@
       text-transform: uppercase;
       color: var(--prime-yellow);
       transition: transform 180ms ease;
+    }
+
+    .poster-card .card-cta {
+      font-size: 9.8px;
     }
 
     .poster-card:hover .card-cta { transform: translateX(3px); }
@@ -860,6 +988,12 @@
       font-weight: 700;
       cursor: pointer;
       transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .poster-card .info-icon-btn {
+      width: 22px;
+      height: 22px;
+      font-size: 11px;
     }
 
     .info-icon-btn:hover {
@@ -881,10 +1015,10 @@
 
     .empty-state.visible { display: block; }
 
-    /* ---------- Leadership Connect & Quick Links Rail ---------- */
+    /* ---------- Leadership Connect Rail ---------- */
     .connect-rail {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin-top: 10px;
     }
@@ -964,13 +1098,34 @@
       text-transform: uppercase;
     }
 
+    .quick-links-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+		margin-top: 2rem;
+		margin-left: 2rem;
+    }
+
     .quick-links-panel {
-      padding: 20px 22px;
-      background: rgba(6, 37, 42, 0.94);
-      border: 1px solid var(--border-hair);
+      padding: 0;
+      background: transparent;
+      border: none;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .quick-links-vertical {
+      flex: 1;
+      justify-content: flex-start;
+      overflow: visible;
+      padding: 0;
+    }
+
+    .quick-links-sticky {
+      position: sticky;
+      top: 92px;
+      padding: 0;
     }
 
     .quick-links-panel h2 {
@@ -979,10 +1134,11 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--humble-beige);
+      color: var(--text-on-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .quick-links-panel h2::after {
@@ -990,6 +1146,15 @@
       width: 34px;
       height: 3px;
       background: var(--prime-yellow);
+      flex-shrink: 0;
+    }
+
+    .quick-links-vertical h2 {
+      font-size: 14.5px;
+    }
+
+    .quick-links-vertical h2::after {
+      width: 24px;
     }
 
     .quick-grid {
@@ -998,7 +1163,12 @@
       padding: 0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 14px;
+      gap: 4px 18px;
+    }
+
+    .quick-links-vertical .quick-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
     }
 
     .quick-grid a {
@@ -1006,26 +1176,38 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 10px 2px;
       font-size: 12.5px;
-      font-weight: 500;
-      color: var(--humble-beige);
-      background: rgba(0, 112, 120, 0.22);
-      border: 1px solid rgba(199, 226, 225, 0.12);
-      clip-path: polygon(0 0, calc(100% - var(--cut-sm)) 0, 100% var(--cut-sm), 100% 100%, 0 100%);
-      transition: background-color 180ms ease, border-color 180ms ease, padding-left 180ms ease;
+      font-weight: 600;
+      color: var(--text-on-light);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(0, 112, 120, 0.16);
+      transition: color 180ms ease, border-color 180ms ease, padding-left 180ms ease;
+    }
+
+    .quick-links-vertical .quick-grid a {
+      padding: 11px 2px;
+      font-size: 12.5px;
+      line-height: 1.3;
+    }
+
+    .quick-links-vertical .quick-grid li:last-child a {
+      border-bottom-color: transparent;
     }
 
     .quick-grid a:hover {
-      background: rgba(0, 112, 120, 0.56);
-      border-color: var(--prime-yellow);
-      padding-left: 16px;
+      background: transparent;
+      color: var(--ever-teal);
+      border-bottom-color: var(--prime-yellow);
+      padding-left: 6px;
     }
 
     .quick-grid a::after {
       content: "→";
-      color: var(--prime-yellow);
+      color: var(--ever-teal);
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .quick-grid a[href="#"]::after { content: "↗"; }
@@ -1171,12 +1353,22 @@
     }
 
     /* ---------- Responsive ---------- */
-    @media (max-width: 1280px) {
-      .poster-row,
+    @media (max-width: 1180px) {
+      .shelves-layout {
+        grid-template-columns: minmax(0, 1fr) 210px;
+        gap: 20px;
+      }
+      .poster-row {
+        gap: 22px;
+      }
+      .poster-row > .tile-wrap {
+        flex: 0 0 calc((100% - 66px) / 4);
+      }
       .shelves-wrap.is-filtered {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
       }
-      .poster-card { aspect-ratio: auto; min-height: 260px; }
+      .poster-card { aspect-ratio: 5 / 6; min-height: 218px; }
     }
 
     @media (max-width: 1024px) {
@@ -1189,37 +1381,72 @@
       .spotlight-card {
         min-height: 300px;
       }
+      .shelves-layout {
+        grid-template-columns: 1fr;
+      }
+      .poster-row {
+        gap: 20px;
+      }
+      .poster-row > .tile-wrap {
+        flex: 0 0 calc((100% - 40px) / 3);
+      }
+      .shelf-edge-next {
+        right: -4px;
+        width: 30px;
+        height: 50px;
+      }
+      .quick-links-sticky {
+        position: static;
+        padding: 0;
+      }
+      .quick-links-vertical .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 20px;
+      }
+      .quick-links-vertical .quick-grid li:last-child a {
+        border-bottom-color: rgba(0, 112, 120, 0.16);
+      }
       .connect-rail {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .quick-links-panel {
-        grid-column: 1 / -1;
       }
     }
 
     @media (max-width: 720px) {
-      .poster-row,
+      .poster-row {
+        gap: 14px;
+      }
+      .poster-row > .tile-wrap {
+        flex: 0 0 calc((100% - 14px) / 2);
+      }
       .shelves-wrap.is-filtered {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 14px;
       }
       .hero-card { min-height: 360px; }
       .hero-dots { right: 18px; bottom: 16px; }
       .search-box { max-width: none; width: 100%; }
       .user-chip { display: none; }
-      .quick-grid { grid-template-columns: 1fr; }
+      .quick-grid,
+      .quick-links-vertical .quick-grid {
+        grid-template-columns: 1fr;
+      }
+      .quick-links-vertical .quick-grid li:last-child a {
+        border-bottom-color: transparent;
+      }
     }
 
     @media (max-width: 480px) {
       .showcase-grid { grid-template-columns: 1fr; }
       .connect-rail { grid-template-columns: 1fr; }
-      .poster-card { min-height: 230px; padding: 14px 12px; }
+      .poster-row > .tile-wrap { flex: 0 0 76%; }
+      .poster-card { min-height: 206px; padding: 12px 11px; }
       .top-nav { gap: 2px; }
       .nav-link { padding: 6px 8px; font-size: 11px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
+      .poster-row { scroll-behavior: auto; }
     }
   </style>
 
@@ -1246,7 +1473,7 @@
         <a href="#logout" class="nav-link nav-logout">Logout</a>
       </nav>
 
-      <span class="user-chip">Aditya Nana Karande</span>
+      <span class="user-chip">Aditya Karande</span>
     </div>
   </header>
 
@@ -1325,469 +1552,458 @@
         No applications matched your search. Try another term or click <strong>All (18)</strong>.
       </div>
 
-      <!-- Lower Netflix Rows: All 18 Unique Self-Service Apps (3 × 6 Portrait Rows) -->
-      <div class="shelves-wrap" id="shelvesWrap">
+      <!-- Lower Shelves (5 Visible + Horizontal Scroll) & Vertical Quick Links Rail -->
+      <div class="shelves-layout" id="shelvesLayout">
+        <div class="shelves-wrap" id="shelvesWrap">
 
-        <!-- Shelf 1: Core & Everyday Apps (6) -->
-        <section class="shelf-section" aria-label="Core and Everyday Apps">
-          <div class="shelf-head">
-            <h2 class="shelf-title">Core &amp; Everyday Apps <span class="chevron" aria-hidden="true">&#8250;</span></h2>
-            <span class="shelf-count">6 Apps</span>
+          <!-- Shelf 1: Core & Everyday Apps (6) -->
+          <section class="shelf-section" aria-label="Core and Everyday Apps">
+            <div class="shelf-head">
+              <h2 class="shelf-title">Core &amp; Everyday Apps <span class="chevron" aria-hidden="true">&#8250;</span></h2>
+            </div>
+            <div class="shelf-viewport">
+              <div class="poster-row">
+
+                <div class="tile-wrap" data-category="hr">
+                  <a href="#" id="tile-people-one" class="cut-card poster-card tone-deep" data-title="People One" data-cat-label="HR &amp; Culture" data-status="Core App" data-tags="HRMS &bull; Hiring &bull; Retirement" data-desc="People One HRMS Solution for Hiring to Retirement." data-bg="images/peopleone.jpg" data-logo="images/logos/peopleone.png">
+                    <img class="card-bg-img" src="images/peopleone.jpg" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>PO</span>
+                      <img src="images/logos/peopleone.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
+                      <h3 class="card-title">People One</h3>
+                      <span class="card-match">Core App</span>
+                      <p class="card-desc">People One HRMS Solution for Hiring to Retirement.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-people-one" aria-label="More info about People One">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="finance">
+                  <a href="#" id="tile-travel" class="cut-card poster-card tone-amber" data-title="Travel Management System" data-cat-label="Finance &amp; Travel" data-status="98% Active" data-tags="Tickets &bull; Travel Expenses" data-desc="Travel tickets and expenses are managed using travel management." data-bg="images/tmanagement.jpg" data-logo="images/logos/travel.png">
+                    <img class="card-bg-img" src="images/tmanagement.jpg" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>TMS</span>
+                      <img src="images/logos/travel.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
+                      <h3 class="card-title">Travel Management System</h3>
+                      <span class="card-match">Travel Desk</span>
+                      <p class="card-desc">Travel tickets and expenses are managed using travel management.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-travel" aria-label="More info about Travel Management System">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="ops">
+                  <a href="#" id="tile-suraksha" class="cut-card poster-card tone-green" data-title="Suraksha" data-cat-label="Ops, ESG &amp; Safety" data-status="Safety First" data-tags="EHS &bull; Workplace Safety" data-desc="Your Safety Matters — workplace safety reporting and EHS readiness." data-bg="images/suraksha.jpg" data-logo="images/logos/suraksha.png">
+                    <img class="card-bg-img" src="images/suraksha.jpg" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>SRK</span>
+                      <img src="images/logos/suraksha.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; Safety</span></div>
+                      <h3 class="card-title">Suraksha</h3>
+                      <span class="card-match">Safety First</span>
+                      <p class="card-desc">Your Safety Matters — workplace safety reporting and EHS readiness.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-suraksha" aria-label="More info about Suraksha">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="it">
+                  <a href="#" id="tile-helpdesk" class="cut-card poster-card tone-cyan" data-title="User Helpdesk" data-cat-label="IT &amp; Helpdesk" data-status="24/7 Support" data-tags="Tickets &bull; Resolution" data-desc="User Helpdesk support portal for tickets and resolution tracking." data-bg="images/userhelpdesk.png" data-logo="images/logos/helpdesk.png">
+                    <img class="card-bg-img" src="images/userhelpdesk.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>HD</span>
+                      <img src="images/logos/helpdesk.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>IT &amp; Helpdesk</span></div>
+                      <h3 class="card-title">User Helpdesk</h3>
+                      <span class="card-match">Support Desk</span>
+                      <p class="card-desc">User Helpdesk support portal for tickets and resolution tracking.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-helpdesk" aria-label="More info about User Helpdesk">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="it">
+                  <a href="#" id="tile-it-indent" class="cut-card poster-card tone-teal" data-title="IT Indent" data-cat-label="IT &amp; Helpdesk" data-status="IT Assets" data-tags="Hardware &bull; Requests" data-desc="System for raising indent for IT assets requirement." data-bg="images/itindent.png" data-logo="images/logos/it-indent.png">
+                    <img class="card-bg-img" src="images/itindent.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>IT</span>
+                      <img src="images/logos/it-indent.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>IT &amp; Helpdesk</span></div>
+                      <h3 class="card-title">IT Indent</h3>
+                      <span class="card-match">IT Assets</span>
+                      <p class="card-desc">System for raising indent for IT assets requirement.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-it-indent" aria-label="More info about IT Indent">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="hr">
+                  <a href="#" id="tile-sehat" class="cut-card poster-card tone-slate" data-title="Suz Sehat" data-cat-label="HR &amp; Culture" data-status="Wellbeing" data-tags="Health &bull; Happiness" data-desc="Powering a Greener Tomorrow with Health and Happiness." data-bg="images/suzsehat.jpg" data-logo="images/logos/suzsehat.png">
+                    <img class="card-bg-img" src="images/suzsehat.jpg" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>SZ</span>
+                      <img src="images/logos/suzsehat.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
+                      <h3 class="card-title">Suz Sehat</h3>
+                      <span class="card-match">Wellbeing</span>
+                      <p class="card-desc">Powering a Greener Tomorrow with Health and Happiness.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-sehat" aria-label="More info about Suz Sehat">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+              </div>
+             
+            </div>
+          </section>
+
+          <!-- Shelf 2: Sustainability, Culture & Quality (6) -->
+          <section class="shelf-section" aria-label="Sustainability, Culture and Quality">
+            <div class="shelf-head">
+              <h2 class="shelf-title">Sustainability, Culture &amp; Quality <span class="chevron" aria-hidden="true">&#8250;</span></h2>
+            </div>
+            <div class="shelf-viewport">
+              <div class="poster-row">
+
+                <div class="tile-wrap" data-category="ops">
+                  <a href="#" id="tile-esg" class="cut-card poster-card tone-green" data-title="ESG Portal" data-cat-label="Ops, ESG &amp; Safety" data-status="Featured" data-tags="Sustainability &bull; Governance" data-desc="ESG portal helps manage and report sustainability and governance efforts effectively." data-bg="images/tiles/esg.png" data-logo="images/logos/esg.png">
+                    <img class="card-bg-img" src="images/tiles/esg.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>ESG</span>
+                      <img src="images/logos/esg.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; ESG</span></div>
+                      <h3 class="card-title">ESG Portal</h3>
+                      <span class="card-match">Sustainability</span>
+                      <p class="card-desc">ESG portal helps manage and report sustainability and governance efforts effectively.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-esg" aria-label="More info about ESG Portal">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="hr">
+                  <a href="#" id="tile-spectrum" class="cut-card poster-card tone-deep" data-title="Spectrum" data-cat-label="HR &amp; Culture" data-status="DE&amp;I Hub" data-tags="Diversity &bull; Equity &bull; Belonging" data-desc="Diversity, Equity, Inclusion & Belonging at Workplace." data-bg="images/tiles/spectrum.png" data-logo="images/logos/spectrum.png">
+                    <img class="card-bg-img" src="images/tiles/spectrum.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>SP</span>
+                      <img src="images/logos/spectrum.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
+                      <h3 class="card-title">Spectrum</h3>
+                      <span class="card-match">DE&amp;I Hub</span>
+                      <p class="card-desc">Diversity, Equity, Inclusion &amp; Belonging at Workplace.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-spectrum" aria-label="More info about Spectrum">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="hr">
+                  <a href="#" id="tile-donation" class="cut-card poster-card tone-amber" data-title="Donation Drive" data-cat-label="HR &amp; Culture" data-status="Community" data-tags="Giving &bull; Impact" data-desc="Employee donation facility." data-bg="images/tiles/donation.png" data-logo="images/logos/donation.png">
+                    <img class="card-bg-img" src="images/tiles/donation.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>DD</span>
+                      <img src="images/logos/donation.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
+                      <h3 class="card-title">Donation Drive</h3>
+                      <span class="card-match">Community</span>
+                      <p class="card-desc">Employee donation facility.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-donation" aria-label="More info about Donation Drive">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="ops">
+                  <a href="#" id="tile-facts" class="cut-card poster-card tone-teal" data-title="Suzlon Fact &amp; Statistics" data-cat-label="Ops, ESG &amp; Safety" data-status="Live Updates" data-tags="Org KPIs &bull; Insights" data-desc="Organizational information updates." data-bg="images/tiles/facts.png" data-logo="images/logos/facts.png">
+                    <img class="card-bg-img" src="images/tiles/facts.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>KPI</span>
+                      <img src="images/logos/facts.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; ESG</span></div>
+                      <h3 class="card-title">Suzlon Fact &amp; Statistics</h3>
+                      <span class="card-match">Org Updates</span>
+                      <p class="card-desc">Organizational information updates.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-facts" aria-label="More info about Suzlon Fact and Statistics">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="ops">
+                  <a href="#" id="tile-cqm" class="cut-card poster-card tone-cyan" data-title="CQM-DMS" data-cat-label="Ops, ESG &amp; Safety" data-status="QMS Vault" data-tags="Quality &bull; Documents" data-desc="DMS for QMS Management Systems documents across Suzlon." data-bg="images/tiles/cqm-dms.png" data-logo="images/logos/cqm-dms.png">
+                    <img class="card-bg-img" src="images/tiles/cqm-dms.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>DMS</span>
+                      <img src="images/logos/cqm-dms.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Quality</span></div>
+                      <h3 class="card-title">CQM-DMS</h3>
+                      <span class="card-match">QMS Vault</span>
+                      <p class="card-desc">DMS for QMS Management Systems documents across Suzlon.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-cqm" aria-label="More info about CQM-DMS">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="ops">
+                  <a href="#" id="tile-ncr" class="cut-card poster-card tone-slate" data-title="NCR Portal" data-cat-label="Ops, ESG &amp; Safety" data-status="Reporting" data-tags="Quality &bull; Defect Escalation" data-desc="Used for reporting defect-related information to the top level management." data-bg="images/tiles/ncr.png" data-logo="images/logos/ncr.png">
+                    <img class="card-bg-img" src="images/tiles/ncr.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>NCR</span>
+                      <img src="images/logos/ncr.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Quality</span></div>
+                      <h3 class="card-title">NCR Portal</h3>
+                      <span class="card-match">Reporting</span>
+                      <p class="card-desc">Used for reporting defect-related information to the top level management.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-ncr" aria-label="More info about NCR Portal">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+              </div>
+              <button type="button" class="shelf-edge-next" aria-label="Scroll Sustainability, Culture and Quality right to see more apps">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="9 5 16 12 9 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Shelf 3: Finance, Travel & Global Trade (6) -->
+          <section class="shelf-section" aria-label="Finance, Travel and Global Trade">
+            <div class="shelf-head">
+              <h2 class="shelf-title">Finance, Travel &amp; Global Trade <span class="chevron" aria-hidden="true">&#8250;</span></h2>
+            </div>
+            <div class="shelf-viewport">
+              <div class="poster-row">
+
+                <div class="tile-wrap" data-category="finance">
+                  <a href="#" id="tile-car" class="cut-card poster-card tone-teal" data-title="Car Booking" data-cat-label="Finance &amp; Travel" data-status="Mobility" data-tags="Fleet &bull; Business Travel" data-desc="Car booking for traveler." data-bg="images/tiles/car.png" data-logo="images/logos/car.png">
+                    <img class="card-bg-img" src="images/tiles/car.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>CAR</span>
+                      <img src="images/logos/car.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
+                      <h3 class="card-title">Car Booking</h3>
+                      <span class="card-match">Mobility</span>
+                      <p class="card-desc">Car booking for traveler.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-car" aria-label="More info about Car Booking">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="finance">
+                  <a href="#" id="tile-expenses" class="cut-card poster-card tone-amber" data-title="Expenses Reimbursement" data-cat-label="Finance &amp; Travel" data-status="Claims" data-tags="Mobile &bull; Conveyance" data-desc="Employee can reimburse expenses (Mobile or Conveyance and/or Other)." data-bg="images/tiles/expenses.png" data-logo="images/logos/expenses.png">
+                    <img class="card-bg-img" src="images/tiles/expenses.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>EXP</span>
+                      <img src="images/logos/expenses.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
+                      <h3 class="card-title">Expenses Reimbursement</h3>
+                      <span class="card-match">Claims</span>
+                      <p class="card-desc">Employee can reimburse expenses (Mobile or Conveyance and/or Other).</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-expenses" aria-label="More info about Expenses Reimbursement">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="finance">
+                  <a href="#" id="tile-foreign" class="cut-card poster-card tone-deep" data-title="Foreign Payment" data-cat-label="Finance &amp; Travel" data-status="FX Ops" data-tags="Cross-Border &bull; Treasury" data-desc="To manage foreign payment." data-bg="images/tiles/foreign.png" data-logo="images/logos/foreign.png">
+                    <img class="card-bg-img" src="images/tiles/foreign.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>FX</span>
+                      <img src="images/logos/foreign.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
+                      <h3 class="card-title">Foreign Payment</h3>
+                      <span class="card-match">FX Desk</span>
+                      <p class="card-desc">To manage foreign payment.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-foreign" aria-label="More info about Foreign Payment">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="finance">
+                  <a href="#" id="tile-stationery" class="cut-card poster-card tone-slate" data-title="Stationery" data-cat-label="Finance &amp; Travel" data-status="Supplies" data-tags="Office &bull; Requests" data-desc="Facility to request for pens, books, etc." data-bg="images/tiles/stationery.png" data-logo="images/logos/stationery.png">
+                    <img class="card-bg-img" src="images/tiles/stationery.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>STN</span>
+                      <img src="images/logos/stationery.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Admin</span></div>
+                      <h3 class="card-title">Stationery</h3>
+                      <span class="card-match">Supplies</span>
+                      <p class="card-desc">Facility to request for pens, books, etc.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-stationery" aria-label="More info about Stationery">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="ops">
+                  <a href="#" id="tile-ship" class="cut-card poster-card tone-cyan" data-title="Ship It" data-cat-label="Ops, ESG &amp; Safety" data-status="Logistics" data-tags="Imports &bull; Tracking" data-desc="Tracking the ship transportation related records of importing materials." data-bg="images/tiles/ship-it.png" data-logo="images/logos/ship-it.png">
+                    <img class="card-bg-img" src="images/tiles/ship-it.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>SHP</span>
+                      <img src="images/logos/ship-it.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Logistics</span></div>
+                      <h3 class="card-title">Ship It</h3>
+                      <span class="card-match">Marine Ops</span>
+                      <p class="card-desc">Tracking the ship transportation related records of importing materials.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-ship" aria-label="More info about Ship It">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="tile-wrap" data-category="ops">
+                  <a href="#" id="tile-gta" class="cut-card poster-card tone-green" data-title="EY-GTA" data-cat-label="Ops, ESG &amp; Safety" data-status="Compliance" data-tags="Global Trade &bull; Automation" data-desc="EY Global Trade Automation (GTA) enables to plan, track, integrate and comply." data-bg="images/tiles/ey-gta.png" data-logo="images/logos/ey-gta.png">
+                    <img class="card-bg-img" src="images/tiles/ey-gta.png" alt="" onerror="this.style.display='none'" />
+                    <div class="portrait-scrim" aria-hidden="true"></div>
+                    <div class="tile-logo">
+                      <span class="tile-logo-fallback" hidden>GTA</span>
+                      <img src="images/logos/ey-gta.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
+                    </div>
+                    <div class="card-body">
+                      <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Global Trade</span></div>
+                      <h3 class="card-title">EY-GTA</h3>
+                      <span class="card-match">Compliance</span>
+                      <p class="card-desc">EY Global Trade Automation (GTA) enables to plan, track, integrate and comply.</p>
+                      <div class="card-footer-row">
+                        <span class="card-cta">Open App →</span>
+                        <button type="button" class="info-icon-btn" data-open-modal="tile-gta" aria-label="More info about EY-GTA">i</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+              </div>
+              <button type="button" class="shelf-edge-next" aria-label="Scroll Finance, Travel and Global Trade right to see more apps">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="9 5 16 12 9 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Vertical Quick Links Rail (Right Space Beside All 3 Shelves) -->
+        <aside class="quick-links-wrap" aria-label="Quick Links">
+          <div class="quick-links-panel quick-links-vertical">
+            <div class="quick-links-sticky">
+              <h2>Quick Links</h2>
+              <ul class="quick-grid">
+                <li><a href="#">POA/AL</a></li>
+                <li><a href="#tile-spectrum" data-highlight="tile-spectrum">Spectrum</a></li>
+                <li><a href="#tile-donation" data-highlight="tile-donation">Donation Drive</a></li>
+                <li><a href="#tile-sehat" data-highlight="tile-sehat">Suz Sehat</a></li>
+                <li><a href="#tile-helpdesk" data-highlight="tile-helpdesk">User Helpdesk</a></li>
+                <li><a href="#tile-travel" data-highlight="tile-travel">Travel Management System</a></li>
+                <li><a href="#">Digital Signature</a></li>
+                <li><a href="#tile-it-indent" data-highlight="tile-it-indent">IT Indent</a></li>
+              </ul>
+            </div>
           </div>
-          <div class="poster-row">
-
-            <div class="tile-wrap" data-category="hr">
-              <a href="#" id="tile-people-one" class="cut-card poster-card tone-deep" data-title="People One" data-cat-label="HR &amp; Culture" data-status="Core App" data-tags="HRMS &bull; Hiring &bull; Retirement" data-desc="People One HRMS Solution for Hiring to Retirement." data-bg="images/peopleone.jpg" data-logo="images/logos/peopleone.png">
-                <img class="card-bg-img" src="images/peopleone.jpg" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>PO</span>
-                  <img src="images/logos/peopleone.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
-                  <h3 class="card-title">People One</h3>
-                  <span class="card-match">Core App</span>
-                  <p class="card-desc">People One HRMS Solution for Hiring to Retirement.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-people-one" aria-label="More info about People One">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="finance">
-              <a href="#" id="tile-travel" class="cut-card poster-card tone-amber" data-title="Travel Management System" data-cat-label="Finance &amp; Travel" data-status="98% Active" data-tags="Tickets &bull; Travel Expenses" data-desc="Travel tickets and expenses are managed using travel management." data-bg="images/tmanagement.jpg" data-logo="images/logos/travel.png">
-                <img class="card-bg-img" src="images/tmanagement.jpg" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>TMS</span>
-                  <img src="images/logos/travel.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
-                  <h3 class="card-title">Travel Management System</h3>
-                  <span class="card-match">Travel Desk</span>
-                  <p class="card-desc">Travel tickets and expenses are managed using travel management.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-travel" aria-label="More info about Travel Management System">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="ops">
-              <a href="#" id="tile-suraksha" class="cut-card poster-card tone-green" data-title="Suraksha" data-cat-label="Ops, ESG &amp; Safety" data-status="Safety First" data-tags="EHS &bull; Workplace Safety" data-desc="Your Safety Matters — workplace safety reporting and EHS readiness." data-bg="images/suraksha.jpg" data-logo="images/logos/suraksha.png">
-                <img class="card-bg-img" src="images/suraksha.jpg" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>SRK</span>
-                  <img src="images/logos/suraksha.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; Safety</span></div>
-                  <h3 class="card-title">Suraksha</h3>
-                  <span class="card-match">Safety First</span>
-                  <p class="card-desc">Your Safety Matters — workplace safety reporting and EHS readiness.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-suraksha" aria-label="More info about Suraksha">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="it">
-              <a href="#" id="tile-helpdesk" class="cut-card poster-card tone-cyan" data-title="User Helpdesk" data-cat-label="IT &amp; Helpdesk" data-status="24/7 Support" data-tags="Tickets &bull; Resolution" data-desc="User Helpdesk support portal for tickets and resolution tracking." data-bg="images/userhelpdesk.png" data-logo="images/logos/helpdesk.png">
-                <img class="card-bg-img" src="images/userhelpdesk.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>HD</span>
-                  <img src="images/logos/helpdesk.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>IT &amp; Helpdesk</span></div>
-                  <h3 class="card-title">User Helpdesk</h3>
-                  <span class="card-match">Support Desk</span>
-                  <p class="card-desc">User Helpdesk support portal for tickets and resolution tracking.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-helpdesk" aria-label="More info about User Helpdesk">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="it">
-              <a href="#" id="tile-it-indent" class="cut-card poster-card tone-teal" data-title="IT Indent" data-cat-label="IT &amp; Helpdesk" data-status="IT Assets" data-tags="Hardware &bull; Requests" data-desc="System for raising indent for IT assets requirement." data-bg="images/itindent.png" data-logo="images/logos/it-indent.png">
-                <img class="card-bg-img" src="images/itindent.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>IT</span>
-                  <img src="images/logos/it-indent.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>IT &amp; Helpdesk</span></div>
-                  <h3 class="card-title">IT Indent</h3>
-                  <span class="card-match">IT Assets</span>
-                  <p class="card-desc">System for raising indent for IT assets requirement.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-it-indent" aria-label="More info about IT Indent">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="hr">
-              <a href="#" id="tile-sehat" class="cut-card poster-card tone-slate" data-title="Suz Sehat" data-cat-label="HR &amp; Culture" data-status="Wellbeing" data-tags="Health &bull; Happiness" data-desc="Powering a Greener Tomorrow with Health and Happiness." data-bg="images/suzsehat.jpg" data-logo="images/logos/suzsehat.png">
-                <img class="card-bg-img" src="images/suzsehat.jpg" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>SZ</span>
-                  <img src="images/logos/suzsehat.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
-                  <h3 class="card-title">Suz Sehat</h3>
-                  <span class="card-match">Wellbeing</span>
-                  <p class="card-desc">Powering a Greener Tomorrow with Health and Happiness.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-sehat" aria-label="More info about Suz Sehat">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- Shelf 2: Sustainability, Culture & Quality (6) -->
-        <section class="shelf-section" aria-label="Sustainability, Culture and Quality">
-          <div class="shelf-head">
-            <h2 class="shelf-title">Sustainability, Culture &amp; Quality <span class="chevron" aria-hidden="true">&#8250;</span></h2>
-            <span class="shelf-count">6 Apps</span>
-          </div>
-          <div class="poster-row">
-
-            <div class="tile-wrap" data-category="ops">
-              <a href="#" id="tile-esg" class="cut-card poster-card tone-green" data-title="ESG Portal" data-cat-label="Ops, ESG &amp; Safety" data-status="Featured" data-tags="Sustainability &bull; Governance" data-desc="ESG portal helps manage and report sustainability and governance efforts effectively." data-bg="images/tiles/esg.png" data-logo="images/logos/esg.png">
-                <img class="card-bg-img" src="images/tiles/esg.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>ESG</span>
-                  <img src="images/logos/esg.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; ESG</span></div>
-                  <h3 class="card-title">ESG Portal</h3>
-                  <span class="card-match">Sustainability</span>
-                  <p class="card-desc">ESG portal helps manage and report sustainability and governance efforts effectively.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-esg" aria-label="More info about ESG Portal">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="hr">
-              <a href="#" id="tile-spectrum" class="cut-card poster-card tone-deep" data-title="Spectrum" data-cat-label="HR &amp; Culture" data-status="DE&amp;I Hub" data-tags="Diversity &bull; Equity &bull; Belonging" data-desc="Diversity, Equity, Inclusion & Belonging at Workplace." data-bg="images/tiles/spectrum.png" data-logo="images/logos/spectrum.png">
-                <img class="card-bg-img" src="images/tiles/spectrum.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>SP</span>
-                  <img src="images/logos/spectrum.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
-                  <h3 class="card-title">Spectrum</h3>
-                  <span class="card-match">DE&amp;I Hub</span>
-                  <p class="card-desc">Diversity, Equity, Inclusion &amp; Belonging at Workplace.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-spectrum" aria-label="More info about Spectrum">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="hr">
-              <a href="#" id="tile-donation" class="cut-card poster-card tone-amber" data-title="Donation Drive" data-cat-label="HR &amp; Culture" data-status="Community" data-tags="Giving &bull; Impact" data-desc="Employee donation facility." data-bg="images/tiles/donation.png" data-logo="images/logos/donation.png">
-                <img class="card-bg-img" src="images/tiles/donation.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>DD</span>
-                  <img src="images/logos/donation.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>HR &amp; Culture</span></div>
-                  <h3 class="card-title">Donation Drive</h3>
-                  <span class="card-match">Community</span>
-                  <p class="card-desc">Employee donation facility.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-donation" aria-label="More info about Donation Drive">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="ops">
-              <a href="#" id="tile-facts" class="cut-card poster-card tone-teal" data-title="Suzlon Fact &amp; Statistics" data-cat-label="Ops, ESG &amp; Safety" data-status="Live Updates" data-tags="Org KPIs &bull; Insights" data-desc="Organizational information updates." data-bg="images/tiles/facts.png" data-logo="images/logos/facts.png">
-                <img class="card-bg-img" src="images/tiles/facts.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>KPI</span>
-                  <img src="images/logos/facts.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Ops &amp; ESG</span></div>
-                  <h3 class="card-title">Suzlon Fact &amp; Statistics</h3>
-                  <span class="card-match">Org Updates</span>
-                  <p class="card-desc">Organizational information updates.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-facts" aria-label="More info about Suzlon Fact and Statistics">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="ops">
-              <a href="#" id="tile-cqm" class="cut-card poster-card tone-cyan" data-title="CQM-DMS" data-cat-label="Ops, ESG &amp; Safety" data-status="QMS Vault" data-tags="Quality &bull; Documents" data-desc="DMS for QMS Management Systems documents across Suzlon." data-bg="images/tiles/cqm-dms.png" data-logo="images/logos/cqm-dms.png">
-                <img class="card-bg-img" src="images/tiles/cqm-dms.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>DMS</span>
-                  <img src="images/logos/cqm-dms.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Quality</span></div>
-                  <h3 class="card-title">CQM-DMS</h3>
-                  <span class="card-match">QMS Vault</span>
-                  <p class="card-desc">DMS for QMS Management Systems documents across Suzlon.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-cqm" aria-label="More info about CQM-DMS">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="ops">
-              <a href="#" id="tile-ncr" class="cut-card poster-card tone-slate" data-title="NCR Portal" data-cat-label="Ops, ESG &amp; Safety" data-status="Reporting" data-tags="Quality &bull; Defect Escalation" data-desc="Used for reporting defect-related information to the top level management." data-bg="images/tiles/ncr.png" data-logo="images/logos/ncr.png">
-                <img class="card-bg-img" src="images/tiles/ncr.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>NCR</span>
-                  <img src="images/logos/ncr.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Quality</span></div>
-                  <h3 class="card-title">NCR Portal</h3>
-                  <span class="card-match">Reporting</span>
-                  <p class="card-desc">Used for reporting defect-related information to the top level management.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-ncr" aria-label="More info about NCR Portal">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- Shelf 3: Finance, Travel & Global Trade (6) -->
-        <section class="shelf-section" aria-label="Finance, Travel and Global Trade">
-          <div class="shelf-head">
-            <h2 class="shelf-title">Finance, Travel &amp; Global Trade <span class="chevron" aria-hidden="true">&#8250;</span></h2>
-            <span class="shelf-count">6 Apps</span>
-          </div>
-          <div class="poster-row">
-
-            <div class="tile-wrap" data-category="finance">
-              <a href="#" id="tile-car" class="cut-card poster-card tone-teal" data-title="Car Booking" data-cat-label="Finance &amp; Travel" data-status="Mobility" data-tags="Fleet &bull; Business Travel" data-desc="Car booking for traveler." data-bg="images/tiles/car.png" data-logo="images/logos/car.png">
-                <img class="card-bg-img" src="images/tiles/car.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>CAR</span>
-                  <img src="images/logos/car.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
-                  <h3 class="card-title">Car Booking</h3>
-                  <span class="card-match">Mobility</span>
-                  <p class="card-desc">Car booking for traveler.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-car" aria-label="More info about Car Booking">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="finance">
-              <a href="#" id="tile-expenses" class="cut-card poster-card tone-amber" data-title="Expenses Reimbursement" data-cat-label="Finance &amp; Travel" data-status="Claims" data-tags="Mobile &bull; Conveyance" data-desc="Employee can reimburse expenses (Mobile or Conveyance and/or Other)." data-bg="images/tiles/expenses.png" data-logo="images/logos/expenses.png">
-                <img class="card-bg-img" src="images/tiles/expenses.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>EXP</span>
-                  <img src="images/logos/expenses.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
-                  <h3 class="card-title">Expenses Reimbursement</h3>
-                  <span class="card-match">Claims</span>
-                  <p class="card-desc">Employee can reimburse expenses (Mobile or Conveyance and/or Other).</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-expenses" aria-label="More info about Expenses Reimbursement">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="finance">
-              <a href="#" id="tile-foreign" class="cut-card poster-card tone-deep" data-title="Foreign Payment" data-cat-label="Finance &amp; Travel" data-status="FX Ops" data-tags="Cross-Border &bull; Treasury" data-desc="To manage foreign payment." data-bg="images/tiles/foreign.png" data-logo="images/logos/foreign.png">
-                <img class="card-bg-img" src="images/tiles/foreign.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>FX</span>
-                  <img src="images/logos/foreign.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Finance &amp; Travel</span></div>
-                  <h3 class="card-title">Foreign Payment</h3>
-                  <span class="card-match">FX Desk</span>
-                  <p class="card-desc">To manage foreign payment.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-foreign" aria-label="More info about Foreign Payment">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="finance">
-              <a href="#" id="tile-stationery" class="cut-card poster-card tone-slate" data-title="Stationery" data-cat-label="Finance &amp; Travel" data-status="Supplies" data-tags="Office &bull; Requests" data-desc="Facility to request for pens, books, etc." data-bg="images/tiles/stationery.png" data-logo="images/logos/stationery.png">
-                <img class="card-bg-img" src="images/tiles/stationery.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>STN</span>
-                  <img src="images/logos/stationery.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Admin</span></div>
-                  <h3 class="card-title">Stationery</h3>
-                  <span class="card-match">Supplies</span>
-                  <p class="card-desc">Facility to request for pens, books, etc.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-stationery" aria-label="More info about Stationery">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="ops">
-              <a href="#" id="tile-ship" class="cut-card poster-card tone-cyan" data-title="Ship It" data-cat-label="Ops, ESG &amp; Safety" data-status="Logistics" data-tags="Imports &bull; Tracking" data-desc="Tracking the ship transportation related records of importing materials." data-bg="images/tiles/ship-it.png" data-logo="images/logos/ship-it.png">
-                <img class="card-bg-img" src="images/tiles/ship-it.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>SHP</span>
-                  <img src="images/logos/ship-it.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Logistics</span></div>
-                  <h3 class="card-title">Ship It</h3>
-                  <span class="card-match">Marine Ops</span>
-                  <p class="card-desc">Tracking the ship transportation related records of importing materials.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-ship" aria-label="More info about Ship It">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="tile-wrap" data-category="ops">
-              <a href="#" id="tile-gta" class="cut-card poster-card tone-green" data-title="EY-GTA" data-cat-label="Ops, ESG &amp; Safety" data-status="Compliance" data-tags="Global Trade &bull; Automation" data-desc="EY Global Trade Automation (GTA) enables to plan, track, integrate and comply." data-bg="images/tiles/ey-gta.png" data-logo="images/logos/ey-gta.png">
-                <img class="card-bg-img" src="images/tiles/ey-gta.png" alt="" onerror="this.style.display='none'" />
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="tile-logo">
-                  <span class="tile-logo-fallback" hidden>GTA</span>
-                  <img src="images/logos/ey-gta.png" alt="" onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.hidden=false;" />
-                </div>
-                <div class="card-body">
-                  <div class="series-eyebrow"><span class="brand-pip" aria-hidden="true">S</span><span>Global Trade</span></div>
-                  <h3 class="card-title">EY-GTA</h3>
-                  <span class="card-match">Compliance</span>
-                  <p class="card-desc">EY Global Trade Automation (GTA) enables to plan, track, integrate and comply.</p>
-                  <div class="card-footer-row">
-                    <span class="card-cta">Open App →</span>
-                    <button type="button" class="info-icon-btn" data-open-modal="tile-gta" aria-label="More info about EY-GTA">i</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </section>
-
+        </aside>
       </div>
 
-      <!-- Leadership Connect & Quick Links Row -->
-      <section aria-label="Leadership Connect and Quick Links">
-        <div class="shelf-head">
-          <h2 class="shelf-title">Leadership Connect &amp; Quick Links <span class="chevron" aria-hidden="true">&#8250;</span></h2>
-          <span class="shelf-count">Direct Access</span>
-        </div>
 
-        <div class="connect-rail">
-          <div class="tile-wrap">
-            <a href="index.html#ceo-connect" class="cut-card leader-card">
-              <img class="card-bg-img" src="images/Ajay-Kapur.png" alt="CEO Connect" onerror="this.style.display='none'" />
-              <div class="portrait-scrim" aria-hidden="true"></div>
-              <div class="card-body">
-                <span class="leader-role">Leadership</span>
-                <h3 class="leader-name">CEO Connect</h3>
-                <span class="card-cta">Connect with CEO →</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="tile-wrap">
-            <a href="#chro-connect" class="cut-card leader-card">
-              <img class="card-bg-img" src="images/CHRO.png" alt="CHRO Connect" onerror="this.style.display='none'" />
-              <div class="portrait-scrim" aria-hidden="true"></div>
-              <div class="card-body">
-                <span class="leader-role">People &amp; Culture</span>
-                <h3 class="leader-name">CHRO Connect</h3>
-                <span class="card-cta">Connect with CHRO →</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="cut-card quick-links-panel">
-            <h2>Quick Links</h2>
-            <ul class="quick-grid">
-              <li><a href="#">POA/AL</a></li>
-              <li><a href="#tile-spectrum" data-highlight="tile-spectrum">Spectrum</a></li>
-              <li><a href="#tile-donation" data-highlight="tile-donation">Donation Drive</a></li>
-              <li><a href="#tile-sehat" data-highlight="tile-sehat">Suz Sehat</a></li>
-              <li><a href="#tile-helpdesk" data-highlight="tile-helpdesk">User Helpdesk</a></li>
-              <li><a href="#tile-travel" data-highlight="tile-travel">Travel Management System</a></li>
-              <li><a href="#">Digital Signature</a></li>
-              <li><a href="#tile-it-indent" data-highlight="tile-it-indent">IT Indent</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
 
       <!-- Return Banner -->
       <div class="return-bar">
@@ -1803,13 +2019,7 @@
   <footer class="site-footer">
     <div class="wrap-full footer-inner">
       <span class="footer-brand">
-        <!-- Minimal flat unrotated Suzlon Sum mark (Ever Teal / Prime Yellow) -->
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <rect x="0" y="9" width="9" height="2" fill="#FFC600" />
-          <rect x="9" y="11" width="2" height="9" fill="#FFC600" />
-          <rect x="9" y="0" width="2" height="9" fill="#F8F4E1" />
-          <rect x="11" y="9" width="9" height="2" fill="#F8F4E1" />
-        </svg>
+
         GOOD ENERGIES THAT WORK
       </span>
       <span>&copy; 2026 Suzlon Energy Ltd. All Rights Reserved</span>
@@ -1904,18 +2114,16 @@
     function setHeroSlide(index) {
       currentSlide = (index + heroSlides.length) % heroSlides.length;
       const s = heroSlides[currentSlide];
-      heroImg.style.opacity = '0.78';
-      heroImg.src = s.bg;
-      heroLogo.style.display = 'block';
-      heroLogo.src = s.logo;
-      heroCategory.textContent = s.category;
-      heroTitle.textContent = s.title;
-      heroMatch.textContent = s.match;
-      heroMeta.textContent = s.meta;
-      heroTags.textContent = s.tags;
-      heroDesc.textContent = s.desc;
-      heroOpenBtn.href = s.href;
-      heroInfoBtn.dataset.openModal = s.id;
+      if (heroImg) { heroImg.style.opacity = '0.78'; heroImg.src = s.bg; }
+      if (heroLogo) { heroLogo.style.display = 'block'; heroLogo.src = s.logo; }
+      if (heroCategory) heroCategory.textContent = s.category;
+      if (heroTitle) heroTitle.textContent = s.title;
+      if (heroMatch) heroMatch.textContent = s.match;
+      if (heroMeta) heroMeta.textContent = s.meta;
+      if (heroTags) heroTags.textContent = s.tags;
+      if (heroDesc) heroDesc.textContent = s.desc;
+      if (heroOpenBtn) heroOpenBtn.href = s.href;
+      if (heroInfoBtn) heroInfoBtn.dataset.openModal = s.id;
       heroDots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
     }
 
@@ -1932,11 +2140,13 @@
       slideTimer = setInterval(() => setHeroSlide(currentSlide + 1), 6500);
     }
 
-    heroCard.addEventListener('mouseenter', () => { if (slideTimer) clearInterval(slideTimer); });
-    heroCard.addEventListener('mouseleave', restartSlider);
+    if (heroCard) {
+      heroCard.addEventListener('mouseenter', () => { if (slideTimer) clearInterval(slideTimer); });
+      heroCard.addEventListener('mouseleave', restartSlider);
+    }
     restartSlider();
 
-    /* ---------- Search & Category Filtering ---------- */
+    /* ---------- Search & Category Filtering References ---------- */
     const searchInput = document.getElementById('appSearch');
     const filterButtons = Array.from(document.querySelectorAll('.filter-pill[data-filter]'));
     const clearFilterBtn = document.getElementById('clearFilterBtn');
@@ -1948,13 +2158,78 @@
     const emptyState = document.getElementById('emptyState');
     let activeFilter = 'all';
 
+    /* ---------- Horizontal Shelf Scroll (Mouse Wheel on Hover + Right Edge Indicator Arrow) ---------- */
+    const shelfSections = Array.from(document.querySelectorAll('.shelf-section'));
+
+    function updateShelfHint(section) {
+      const row = section.querySelector('.poster-row');
+      const nextBtn = section.querySelector('.shelf-edge-next');
+      if (!row || !nextBtn) return;
+      const isFiltered = shelvesWrap && shelvesWrap.classList.contains('is-filtered');
+      const hasMoreRight = !isFiltered && (row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+      nextBtn.disabled = !hasMoreRight;
+      nextBtn.setAttribute('aria-hidden', String(!hasMoreRight));
+    }
+
+    shelfSections.forEach((section) => {
+      const row = section.querySelector('.poster-row');
+      const nextBtn = section.querySelector('.shelf-edge-next');
+      if (!row) return;
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          row.classList.remove('is-wheel-scrolling');
+          const firstTile = row.querySelector('.tile-wrap');
+          const gap = parseFloat(getComputedStyle(row).gap) || 28;
+          const step = firstTile ? firstTile.getBoundingClientRect().width + gap : row.clientWidth * 0.8;
+          row.scrollBy({ left: step, behavior: 'smooth' });
+        });
+      }
+
+      row.addEventListener('wheel', (e) => {
+        if (shelvesWrap && shelvesWrap.classList.contains('is-filtered')) return;
+        if (e.ctrlKey || e.metaKey) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (e.deltaY === 0) return;
+
+        const maxScroll = row.scrollWidth - row.clientWidth;
+        if (maxScroll <= 1) return;
+
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 32;
+        else if (e.deltaMode === 2) delta *= row.clientWidth;
+
+        const canScroll = delta > 0
+          ? row.scrollLeft < maxScroll - 1
+          : row.scrollLeft > 1;
+        if (!canScroll) return;
+
+        e.preventDefault();
+        row.classList.add('is-wheel-scrolling');
+        row.scrollLeft += delta;
+        updateShelfHint(section);
+      }, { passive: false });
+
+      row.addEventListener('mouseleave', () => {
+        row.classList.remove('is-wheel-scrolling');
+      });
+
+      row.addEventListener('scroll', () => updateShelfHint(section), { passive: true });
+      updateShelfHint(section);
+    });
+
+    window.addEventListener('resize', () => shelfSections.forEach(updateShelfHint));
+    window.addEventListener('load', () => shelfSections.forEach(updateShelfHint));
+
+    /* ---------- Search & Category Filtering ---------- */
+
     function updateTiles() {
-      const query = searchInput.value.trim().toLowerCase();
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
       const isFiltered = activeFilter !== 'all' || query.length > 0;
       let visibleCount = 0;
 
-      showcaseSection.style.display = isFiltered ? 'none' : 'grid';
-      shelvesWrap.classList.toggle('is-filtered', isFiltered);
+      if (showcaseSection) showcaseSection.style.display = isFiltered ? 'none' : 'grid';
+      if (shelvesWrap) shelvesWrap.classList.toggle('is-filtered', isFiltered);
 
       tileWraps.forEach((wrap) => {
         const matchesFilter = activeFilter === 'all' || wrap.dataset.category === activeFilter;
@@ -1964,16 +2239,17 @@
         if (show) visibleCount += 1;
       });
 
-      filterStatusBar.classList.toggle('visible', isFiltered && visibleCount > 0);
-      if (isFiltered && visibleCount > 0) {
+      if (filterStatusBar) filterStatusBar.classList.toggle('visible', isFiltered && visibleCount > 0);
+      if (isFiltered && visibleCount > 0 && filterStatusText) {
         filterStatusText.textContent = `Showing ${visibleCount} matching ${visibleCount === 1 ? 'application' : 'applications'}`;
       }
-      emptyState.classList.toggle('visible', visibleCount === 0);
+      if (emptyState) emptyState.classList.toggle('visible', visibleCount === 0);
+      shelfSections.forEach(updateShelfHint);
     }
 
     function resetFilters() {
       activeFilter = 'all';
-      searchInput.value = '';
+      if (searchInput) searchInput.value = '';
       filterButtons.forEach((b) => {
         const isAll = b.dataset.filter === 'all';
         b.classList.toggle('active', isAll);
@@ -1994,18 +2270,22 @@
       });
     });
 
-    searchInput.addEventListener('input', updateTiles);
-    clearFilterBtn.addEventListener('click', resetFilters);
+    if (searchInput) searchInput.addEventListener('input', updateTiles);
+    if (clearFilterBtn) clearFilterBtn.addEventListener('click', resetFilters);
 
-    /* ---------- Quick Links Smooth Scroll + Highlight ---------- */
+    /* ---------- Quick Links Smooth Scroll (Vertical + Horizontal) + Highlight ---------- */
     document.querySelectorAll('[data-highlight]').forEach((link) => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
         resetFilters();
         const target = document.getElementById(link.dataset.highlight);
         if (!target) return;
         const wrap = target.closest('.tile-wrap');
         tileWraps.forEach((w) => w.classList.remove('is-highlighted'));
         if (wrap) {
+          const parentRow = wrap.closest('.poster-row');
+          if (parentRow) parentRow.classList.remove('is-wheel-scrolling');
+          wrap.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'center' });
           wrap.classList.add('is-highlighted');
           setTimeout(() => wrap.classList.remove('is-highlighted'), 2200);
         }
